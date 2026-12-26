@@ -125,18 +125,49 @@ docker compose exec app python -m scripts.build_index
 
 ### 部署到云服务器（Ubuntu + Docker）
 
-1. 买一台 2C4G 轻量应用服务器（Ubuntu 22.04/24.04），安全组放行 80 端口；安装 Docker 与 compose 插件。
-2. 拉代码（或上传项目目录），`cp .env.example .env` 填真实 key。
-3. 启动全栈并建索引：
+1. 准备服务器（2C2G 起步即可，2C4G 更宽裕；Ubuntu 22.04/24.04）：轻量服务器控制台「防火墙」只放行 TCP 22 和 TCP 80，**不要放行 5432**。2C2G 建议先加 2G swap 防内存吃紧：
    ```bash
-   docker compose --profile full up -d --build
-   docker compose exec app python -m scripts.build_index
+   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+   echo '/swapfile none swap sw 0 0' >> /etc/fstab
    ```
-   注意：compose 中 `app.environment.PG_DSN` 会覆盖 `.env` 里的 `localhost`，让容器通过服务名 `db` 内网连接 Postgres，这是正常的。
-4. 宿主机装 Nginx，把 `deploy/nginx.conf.example` 复制到 `/etc/nginx/conf.d/job-agent.conf`，`sudo nginx -t && sudo systemctl reload nginx`，浏览器访问 `http://服务器IP` 即可。
-   - **SSE 经过 Nginx 的关键配置**：`proxy_buffering off; proxy_cache off; proxy_read_timeout 300s;`，后端也已返回 `X-Accel-Buffering: no`。不加这些，Nginx 会把流式 token 攒到全部生成完才一次性吐给浏览器。
-   - 数据库 5432 端口如果不想对外暴露，可在服务器上用 `docker compose` 覆盖文件把 `db.ports` 去掉，仅保留容器间内网通信。
-5. 有域名后用 `sudo certbot --nginx` 一键配 HTTPS。
+2. 安装 Docker 并配置镜像加速（国内服务器直连 Docker Hub 拉基础镜像容易卡死）：
+   - 安装：`curl -fsSL https://get.docker.com | sh -s -- --mirror Aliyun`
+   - 在 `/etc/docker/daemon.json` 配好 `registry-mirrors`（与本地 `.docker/daemon.json` 相同），`systemctl restart docker`。
+3. 上传代码与 `.env`（在**本地** Git Bash 执行，避免把 `.venv` / `pgdata` 传上去，也不用服务器连 GitHub）：
+   ```bash
+   ssh root@服务器公网IP "mkdir -p /opt/job-agent"
+   git archive --format=tar HEAD | ssh root@服务器公网IP "tar -x -C /opt/job-agent"
+   scp .env root@服务器公网IP:/opt/job-agent/.env
+   ```
+4. 构建镜像 → **先建向量索引** → 再启动全栈（注意顺序！`app` 一旦承接过检索请求会持有 Milvus 文件锁，先建索引可避免锁冲突）：
+   ```bash
+   cd /opt/job-agent
+   docker compose build --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple app
+   docker compose run --rm --no-deps app python -m scripts.build_index
+   docker compose --profile full up -d
+   curl http://127.0.0.1:8000/healthz
+   ```
+   - compose 中 `app.environment.PG_DSN` 和 `MILVUS_DB_PATH` 会覆盖 `.env` 里的本地值，让容器走内部网络连 `db:5432` 和命名卷，**不需要手改 `.env`**。
+   - 以后往 `data/jds/` 加新 JD 要重建索引时，先 `docker compose stop app` 释放文件锁，再跑上面 `run --rm --no-deps` 那条命令，最后 `docker compose --profile full start app`。
+5. 宿主机装 Nginx 反代到 8000：
+   ```bash
+   apt-get update && apt-get install -y nginx
+   cp deploy/nginx.conf.example /etc/nginx/conf.d/job-agent.conf
+   rm -f /etc/nginx/sites-enabled/default   # 删掉 Ubuntu 默认站点，否则访问 IP 会显示 nginx 欢迎页
+   nginx -t && systemctl reload nginx
+   ```
+   - 浏览器访问 `http://服务器IP` 即可。**SSE 经过 Nginx 的关键配置**：`proxy_buffering off; proxy_cache off; proxy_read_timeout 300s;`（后端也已返回 `X-Accel-Buffering: no`）。
+   - 公网长期挂着务必加访问口令（Basic Auth），防止陌生人消耗你的大模型 API 额度：
+     ```bash
+     apt-get install -y apache2-utils
+     htpasswd -c /etc/nginx/.htpasswd visitor   # 设置访客专用密码（别用 root 密码）
+     sed -i -E 's/^[[:space:]]*#[[:space:]]*auth_basic/    auth_basic/' /etc/nginx/conf.d/job-agent.conf
+     nginx -t && systemctl reload nginx
+     curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1   # 预期 401，带 -u visitor:密码 则 200
+     ```
+   - 服务器拉取基础镜像若 `1ms.run` 的层 CDN 超时，可把 `https://docker.m.daocloud.io` 放在 `daemon.json` 的 `registry-mirrors` 第一位（实测阿里云广州机房秒拉）。
+   - 日常运维：`docker compose logs -f app` 看日志；改代码后上传新代码并在服务器执行 `docker compose build app && docker compose --profile full up -d` 滚动更新（无需重建索引）。
+6. 有域名后用 `sudo certbot --nginx` 一键配 HTTPS（绑定国内域名需完成 ICP 备案）。
 
 ## 评测与实验结果
 

@@ -8,7 +8,8 @@ services:
       POSTGRES_PASSWORD: job
       POSTGRES_DB: job_agent
     ports:
-      - "5432:5432"
+      # 只绑定回环地址 127.0.0.1：外网无法直连数据库（即使云防火墙误放行也连不上），本机 DataGrip/隧道照常可用
+      - "127.0.0.1:5432:5432"
     volumes:
       # 与本地手动创建的 Postgres 容器共用同一个数据目录（两者二选一启动，切勿同时跑）
       - ./data/pgdata:/var/lib/postgresql/data
@@ -24,7 +25,8 @@ services:
     profiles: ["full"]
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      # 只绑定回环地址：外网统一走宿主机 Nginx 的 80 端口（带访问口令和 SSE 反代），不直接暴露 8000
+      - "127.0.0.1:8000:8000"
     env_file:
       - .env
     environment:

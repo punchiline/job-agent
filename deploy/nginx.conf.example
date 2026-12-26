@@ -11,6 +11,11 @@ server {
 
     client_max_body_size 2m;
 
+    # 公网访问口令（Basic Auth）：生成 /etc/nginx/.htpasswd 后取消下面两行注释，可防止路人刷大模型额度
+    # 生成命令：apt-get install -y apache2-utils && htpasswd -c /etc/nginx/.htpasswd visitor
+    # auth_basic "Job Agent Demo";
+    # auth_basic_user_file /etc/nginx/.htpasswd;
+
     location / {
         proxy_pass http://job_agent_backend;
         proxy_http_version 1.1;
