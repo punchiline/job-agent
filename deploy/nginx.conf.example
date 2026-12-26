@@ -1,0 +1,33 @@
+# 放到服务器 /etc/nginx/conf.d/job-agent.conf（或 sites-available 后软链到 sites-enabled）
+# 然后把 upstream 指到 compose 暴露的 127.0.0.1:8000
+upstream job_agent_backend {
+    server 127.0.0.1:8000;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name _;  # 有域名后改成你的域名，并可用 certbot 一键配 HTTPS
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://job_agent_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # SSE 三要素：关代理缓冲、关缓存、拉长读超时（否则回答会被攒到最后一次性吐出）
+        proxy_buffering off;
+        proxy_cache off;
+        chunked_transfer_encoding on;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+
+        # 与后端响应头 X-Accel-Buffering: no 双保险
+        proxy_hide_header X-Accel-Redirect;
+    }
+}

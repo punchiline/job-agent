@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    # 不写死 container_name，由 compose 按项目命名（如 job-agent-db-1），避免与手动创建的容器撞名
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: job
+      POSTGRES_PASSWORD: job
+      POSTGRES_DB: job_agent
+    ports:
+      - "5432:5432"
+    volumes:
+      # 与本地手动创建的 Postgres 容器共用同一个数据目录（两者二选一启动，切勿同时跑）
+      - ./data/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U job -d job_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 只有 `docker compose --profile full up -d --build` 时才会起 app
+  app:
+    build: .
+    profiles: ["full"]
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # 容器内通过 compose 服务名 db 连接数据库；psycopg 和 asyncpg 都从这里派生
+      PG_DSN: postgresql://job:job@db:5432/job_agent
+      MILVUS_DB_PATH: /app/data/milvus.db
+      CHUNKS_PATH: /app/data/index/chunks.jsonl
+    volumes:
+      # Milvus Lite 与 BM25 chunk 缓存放在命名卷里，避免和宿主机 Windows 进程争抢文件锁
+      - app_data:/app/data
+      # JD 语料单独只读挂载：往 data/jds 放新文件后容器内执行 build_index 即可，不用重 build 镜像
+      - ./data/jds:/app/data/jds:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  app_data:

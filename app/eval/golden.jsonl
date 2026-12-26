@@ -1,0 +1,20 @@
+{"query": "Function Calling ReAct LangGraph 评测集建设与 badcase 分析实习", "file": "sample_jd_agent_intern.md"}
+{"query": "企业知识库 RAG 检索链路优化 召回率命中率 查询改写与重排", "file": "sample_jd_rag_intern.md"}
+{"query": "Python FastAPI 异步接口 PostgreSQL 后端实习", "file": "jd_03_python_backend.md"}
+{"query": "Spring Boot MySQL Redis 微服务 Java 后端", "file": "jd_04_java_backend.md"}
+{"query": "React TypeScript Vite 前端交互实时消息", "file": "jd_05_frontend_react.md"}
+{"query": "Vue3 Composition API Element Plus 企业 SaaS 页面", "file": "jd_06_frontend_vue.md"}
+{"query": "SQL 转化漏斗用户行为数据分析周报看板", "file": "jd_07_data_analyst.md"}
+{"query": "LoRA 指令微调 PyTorch 大模型算法实习生", "file": "jd_08_algorithm_llm.md"}
+{"query": "pytest requests 接口自动化回归测试开发", "file": "jd_09_qa_automation.md"}
+{"query": "Kubernetes Helm Prometheus 监控告警 DevOps", "file": "jd_10_devops.md"}
+{"query": "AI 产品经理实习 PRD 模型效果评测指标", "file": "jd_11_ai_product.md"}
+{"query": "推荐系统召回精排双塔 A/B 测试", "file": "jd_12_recommendation.md"}
+{"query": "面向高校学生的 AI 求职助手 简历 PDF 解析 岗位匹配创业团队", "file": "jd_13_ai_app_fullstack.md"}
+{"query": "Spark SQL 离线数仓 ETL Airflow 数据开发", "file": "jd_14_data_engineer.md"}
+{"query": "理解 RRF 融合与 rerank 概念 向量检索 Milvus 大模型应用实习", "file": "sample_jd_agent_intern.md"}
+{"query": "PDF/Word 解析 结构化切分 向量入库 Milvus 检索评测流程", "file": "sample_jd_rag_intern.md"}
+{"query": "熟悉 asyncio 和 SQLAlchemy 的后端开发岗位", "file": "jd_03_python_backend.md"}
+{"query": "了解 JVM 内存模型与 MySQL 索引优化的岗位", "file": "jd_04_java_backend.md"}
+{"query": "使用 LangGraph 编排多 Agent 并接 MCP 工具 创业公司全栈", "file": "jd_13_ai_app_fullstack.md"}
+{"query": "熟悉 Hugging Face 和论文复现的 NLP 实习", "file": "jd_08_algorithm_llm.md"}

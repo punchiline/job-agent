@@ -1,0 +1,2434 @@
+{
+  "summary": {
+    "cases": 42,
+    "turns": 50,
+    "case_pass_rate": 1.0,
+    "routing_acc_turn": 1.0,
+    "exec_ok_rate": 1.0,
+    "persist_ok_rate": 1.0,
+    "tool_expected_n": 12,
+    "tool_recall_when_expected": 1.0,
+    "tool_false_trigger_rate": 0.0,
+    "tool_call_success_rate": 1.0,
+    "job_match_format_leak_rate": 0.0,
+    "ttft_ms": {
+      "avg": 1437.1,
+      "p50": 992.0,
+      "p95": 4366.1
+    },
+    "latency_ms": {
+      "avg": 4577.1,
+      "p50": 3463.4,
+      "p95": 9056.1
+    },
+    "by_category": {
+      "chat": {
+        "n": 10,
+        "routing_acc": 1.0,
+        "ttft_ms": {
+          "avg": 1095.5,
+          "p50": 1095.9,
+          "p95": 1523.4
+        },
+        "latency_ms": {
+          "avg": 4730.7,
+          "p50": 4140.2,
+          "p95": 8647.0
+        }
+      },
+      "resume_review": {
+        "n": 12,
+        "routing_acc": 1.0,
+        "ttft_ms": {
+          "avg": 900.0,
+          "p50": 833.1,
+          "p95": 1148.4
+        },
+        "latency_ms": {
+          "avg": 3059.2,
+          "p50": 3094.0,
+          "p95": 3675.6
+        }
+      },
+      "mock_interview": {
+        "n": 14,
+        "routing_acc": 1.0,
+        "ttft_ms": {
+          "avg": 888.6,
+          "p50": 864.3,
+          "p95": 1084.9
+        },
+        "latency_ms": {
+          "avg": 2011.8,
+          "p50": 1669.7,
+          "p95": 3068.8
+        }
+      },
+      "job_match": {
+        "n": 14,
+        "routing_acc": 1.0,
+        "ttft_ms": {
+          "avg": 2690.0,
+          "p50": 2600.5,
+          "p95": 4808.6
+        },
+        "latency_ms": {
+          "avg": 8333.7,
+          "p50": 8377.5,
+          "p95": 9931.2
+        }
+      }
+    },
+    "confusion_matrix": {
+      "chat": {
+        "chat": 10,
+        "resume_review": 0,
+        "mock_interview": 0,
+        "job_match": 0
+      },
+      "resume_review": {
+        "chat": 0,
+        "resume_review": 12,
+        "mock_interview": 0,
+        "job_match": 0
+      },
+      "mock_interview": {
+        "chat": 0,
+        "resume_review": 0,
+        "mock_interview": 14,
+        "job_match": 0
+      },
+      "job_match": {
+        "chat": 0,
+        "resume_review": 0,
+        "mock_interview": 0,
+        "job_match": 14
+      }
+    },
+    "tokens": {
+      "avg_input": 1101.2,
+      "avg_output": 583.3,
+      "avg_cache_read": 550.3,
+      "cache_hit_ratio_of_input": 0.4997,
+      "classify_token_share": 0.2144,
+      "total_input": 55062,
+      "total_output": 29165
+    },
+    "cost_cny": {
+      "total_offpeak": 0.1448,
+      "avg_offpeak_per_turn": 0.0029,
+      "total_peak": 0.2895,
+      "avg_peak_per_turn": 0.00579
+    }
+  },
+  "results": [
+    {
+      "id": "chat_01",
+      "tags": [
+        "casual"
+      ],
+      "conversation_id": "6693faaa-ca24-4510-8b5d-f83aae56164f",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我是「Offer 陪跑」求职助手，专注帮软件工程方向的学生做简历诊断、模拟面试和岗位匹配。你可以把简历或目标岗位发给我，我会逐条给问题、改写示例和可执行的下一步。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1506.7,
+          "latency_ms": 1849.1,
+          "usage": {
+            "input_tokens": 414,
+            "output_tokens": 55,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 104,
+            "output_tokens": 48,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 310,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "你好，请用两句话简单介绍一下你自己",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_02",
+      "tags": [
+        "concept"
+      ],
+      "conversation_id": "b0ae2c82-431b-4bd4-a3e1-34e1336ce598",
+      "turns": [
+        {
+          "ok": true,
+          "text": "大模型幻觉是指模型会一本正经地生成看似合理但实际错误或不存在的信息；就像一个人把没去过的餐厅说得头头是道，连招牌菜和老板名字都编出来了。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1087.5,
+          "latency_ms": 1676.4,
+          "usage": {
+            "input_tokens": 423,
+            "output_tokens": 49,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 107,
+            "output_tokens": 42,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 316,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "用一句话解释什么是大模型的幻觉，并举一个生活中的类比",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_03",
+      "tags": [
+        "concept",
+        "boundary"
+      ],
+      "conversation_id": "229a3297-6c3c-4103-8cec-56dbdecaff33",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# LangChain vs LangGraph 的区别与适用场景\n\n## 一句话概括\n\n- **LangChain**：面向「链式调用」的框架，把 LLM、Prompt、工具、检索器串成一条流水线，适合**线性、单轮、步骤固定**的任务。\n- **LangGraph**：面向「有状态图」的框架，用节点+边+共享状态建模，支持**循环、分支、条件跳转、人工介入、断点续跑**，适合**多轮、需要决策和记忆**的 Agent 类任务。\n\n## 核心区别\n\n| 维度 | LangChain | LangGraph |\n|---|---|---|\n| 抽象模型 | Chain / Runnable（线性管道） | StateGraph（节点 + 边 + 共享 State） |\n| 控制流 | 基本是 DAG，顺序执行 | 支持**环（循环）**、条件边、并行分支 |\n| 状态管理 | 靠 Chain 的输入输出传递，跨步状态弱 | 显式 `State` + reducer，天然支持跨步累积 |\n| 持久化/恢复 | 需自己接 | 内置 **checkpointer**，支持断点续跑、时间旅行 |\n| 人工介入 | 需自行实现 | 原生 `interrupt`，可在任意节点暂停等人工确认 |\n| 典型范式 | RAG 问答、摘要、抽取、翻译 | ReAct Agent、多 Agent 协作、审批流、长任务编排 |\n\n## 适合场景\n\n**LangChain 适合：**\n- 单次 RAG 问答（检索 → 拼 Prompt → 调 LLM → 输出）\n- 文档摘要、信息抽取、分类、翻译等**一次性、步骤确定**的任务\n- 快速搭原型、把多个模型/工具串成一条线\n\n**LangGraph 适合：**\n- **Agent 循环**：思考 → 调工具 → 观察 → 再思考，直到满足条件退出\n- **多 Agent 协作**：Planner / Executor / Reviewer 之间来回传递\n- **需要人工审批**的流程（如生成后等用户确认再执行）\n- **长时任务**：中途失败可从 checkpoint 恢复，不必重跑\n- 需要**条件分支**的复杂决策流\n\n## 关系澄清（面试常被追问）\n\n两者**不是替代关系**。LangGraph 是 LangChain 生态的一部分，LangChain 的 Runnable、工具、检索器、模型封装都能直接在 LangGraph 节点里用。实际项目常见做法是：**用 LangChain 的组件做「积木」，用 LangGraph 做「编排」**。\n\n## 选型判断口诀\n\n> 流程**能画成一条直线** → LangChain；\n> 流程**需要「回去再来一次」或「看情况走不同路」** → LangGraph。\n\n---\n\n需要我接着问一个**追问**来检验你的理解深度吗？比如「LangGraph 的 checkpointer 具体解决什么问题」——你可以先自己答一遍，我来点评。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1105.6,
+          "latency_ms": 4001.4,
+          "usage": {
+            "input_tokens": 431,
+            "output_tokens": 649,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 110,
+            "output_tokens": 642,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 321,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "LangChain 和 LangGraph 主要有什么区别？分别适合什么场景？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_04",
+      "tags": [
+        "concept",
+        "boundary"
+      ],
+      "conversation_id": "26f5c557-6a68-43ba-bf0b-28d687f4e86e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# 稠密向量检索 vs BM25：优缺点对比\n\n## 一、BM25（稀疏/关键词检索）\n\n**原理**：基于词频-逆文档频率（TF-IDF）的改进，靠词项精确匹配打分。\n\n**优点**\n1. **精确匹配强**：查询里的专有名词、型号、错误码、人名，只要文档里有就能命中，不会\"理解偏\"。\n2. **可解释性好**：能直接看到是哪个词贡献了分数，方便调试和排查。\n3. **无需训练/无需 GPU**：纯统计方法，建索引快、成本低、延迟低。\n4. **对低频词敏感**：IDF 机制天然放大稀有词的权重，适合术语密集的领域（法律、医疗、代码）。\n5. **冷启动友好**：新文档入库即可检索，不依赖向量模型的质量。\n\n**缺点**\n1. **无法处理语义等价**：查\"如何退订\"匹配不到\"取消订阅流程\"，同义词、改写、口语化表达容易漏召回。\n2. **词形/分词敏感**：中文分词错误、英文词形变化（单复数、时态）会直接影响召回。\n3. **不理解上下文**：一词多义（如\"苹果\"公司 vs 水果）无法区分。\n4. **跨语言能力为零**。\n\n## 二、稠密向量检索（Dense Retrieval）\n\n**原理**：用双塔编码器把 query 和文档映射到同一向量空间，用余弦相似度/内积检索。\n\n**优点**\n1. **语义召回强**：能匹配同义改写、上下位概念、口语化提问，解决 BM25 的\"词不达意\"问题。\n2. **跨语言/跨模态**：多语言模型可做跨语言检索。\n3. **对分词不敏感**：整句编码，不依赖分词质量。\n4. **泛化好**：训练充分的模型对 query 表述变化鲁棒。\n\n**缺点**\n1. **精确匹配弱**：专有名词、数字、ID、错误码容易被\"语义平滑\"掉，出现\"看起来相关但答非所问\"。\n2. **依赖模型质量**：embedding 模型选错或领域不匹配，效果可能不如 BM25。\n3. **成本高**：需要 GPU 编码、向量库存储（维度通常 384~1536），索引构建和更新成本高。\n4. **可解释性差**：只能看相似度分数，难以定位为什么召回这条。\n5. **长尾/新词问题**：训练集外的新术语、新实体表征差。\n6. **有召回上限**：ANN 索引（HNSW/IVF）有近似误差，且受 top-k 截断影响。\n\n## 三、实践结论\n\n| 维度 | BM25 | 稠密检索 |\n|---|---|---|\n| 语义匹配 | 弱 | 强 |\n| 精确匹配 | 强 | 弱 |\n| 成本/延迟 | 低 | 高 |\n| 可解释性 | 强 | 弱 |\n| 冷启动 | 好 | 依赖模型 |\n\n**主流做法是混合检索（Hybrid Search）**：两路各自召回 top-k，再用 RRF（倒数排名融合）或加权融合合并，最后接 reranker 精排。这样既保住精确匹配，又拿到语义召回，是当前 RAG 系统的默认配置。\n\n---\n\n如果你是在准备面试，我可以接着追问几个深入问题（比如 RRF 怎么算、reranker 和双塔的区别、怎么评估混合检索效果），帮你把这块答扎实。要继续吗？",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 762.1,
+          "latency_ms": 6825.8,
+          "usage": {
+            "input_tokens": 440,
+            "output_tokens": 781,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 113,
+            "output_tokens": 774,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 327,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "RAG 里的稠密向量检索和 BM25 关键词检索各自的优缺点是什么？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_05",
+      "tags": [
+        "concept",
+        "boundary"
+      ],
+      "conversation_id": "bad5809b-4b34-42b8-803c-e7c049c3b61d",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# Spring IOC 和 AOP 通俗理解\n\n## IOC（控制反转）\n\n**一句话**：以前是你自己 `new` 对象，现在交给 Spring 容器帮你 `new` 和管理。\n\n**打个比方**：开餐厅。\n- **没有 IOC**：厨师（你的类）要自己跑去菜市场买菜、自己找锅、自己生火——每个厨师都得会这些杂活，而且换一种菜就得改厨师的做法。\n- **有 IOC**：餐厅有个中央厨房（Spring 容器），所有食材、锅具都提前备好放在那。厨师只要说\"我要一把菜刀\"，中央厨房就递给他。厨师只管炒菜，不用管菜刀怎么来的。\n\n**技术上对应**：\n- 你写 `@Service`、`@Component` 标注类 → 相当于把食材登记进中央厨房\n- 你写 `@Autowired` → 相当于厨师伸手要菜刀，容器自动注入\n- 好处：解耦。想换一把菜刀（换实现类），只改配置，厨师代码不动\n\n**面试常追问**：IOC 和 DI 什么关系？→ IOC 是思想（控制权交给容器），DI 是具体手段（依赖注入是实现 IOC 的方式）。\n\n---\n\n## AOP（面向切面编程）\n\n**一句话**：把\"每个方法都要做、但和业务无关\"的重复代码抽出来，统一在方法前后自动执行。\n\n**打个比方**：公司门禁。\n- **没有 AOP**：每个员工进办公室前，都得自己掏卡刷卡、自己登记——每个人代码里都写一遍，重复且容易漏。\n- **有 AOP**：门口装个自动闸机（切面），所有人进门自动刷卡记录。员工（业务代码）只管上班，不用管刷卡这件事。\n\n**技术上对应**：\n- 日志、事务、权限校验、性能监控 → 这些\"横切关注点\"就是刷卡\n- `@Transactional`、`@Aspect` → 就是那个自动闸机\n- 好处：业务代码干净，横切逻辑集中管理，改一处全生效\n\n**面试常追问**：AOP 底层怎么实现的？→ 动态代理。JDK 动态代理（基于接口）和 CGLIB（基于继承，生成子类）。Spring 默认：有接口用 JDK，没接口用 CGLIB。\n\n---\n\n## 一句话串起来\n\n> **IOC 管\"对象怎么来\"，AOP 管\"方法前后自动干什么\"。** 一个解决对象创建和依赖的解耦，一个解决横切逻辑的复用。\n\n---\n\n要不要我接着问你一个 Spring 相关的面试题，练练手？比如\"Spring 事务在什么情况下会失效\"——这是高频题。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 724.7,
+          "latency_ms": 3704.6,
+          "usage": {
+            "input_tokens": 431,
+            "output_tokens": 589,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 110,
+            "output_tokens": 582,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 321,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "Spring 的 IOC 和 AOP 用通俗的话怎么理解？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_06",
+      "tags": [
+        "concept"
+      ],
+      "conversation_id": "abb9983c-c59f-4f6c-8146-c873f78b1c4e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# asyncio 中 `gather` 与 `create_task` 的区别\n\n这两个东西**不是同一层级的替代关系**，很多人面试答错就是因为把它们当成\"二选一\"。先给结论：\n\n- `create_task`：**把一个协程包装成 Task，并立即调度到事件循环**（返回单个 Task 对象）。\n- `gather`：**并发等待多个 awaitable，收集它们的结果**（返回一个 Future，结果是一个列表）。\n\n## 1. `create_task`\n\n```python\ntask = asyncio.create_task(coro())\n# 此时 coro 已经开始被调度，但还没 await 它\nresult = await task\n```\n\n关键点：\n- 返回 `Task`，是 `Future` 的子类，可以 `await`、可以 `.cancel()`、可以 `.done()`。\n- **调用即调度**：不用 `await` 它也会跑（这是和直接 `await coro()` 最大的区别）。\n- 单个任务用，或者需要精细控制（取消、加回调、查状态）时用。\n\n## 2. `gather`\n\n```python\nresults = await asyncio.gather(coro1(), coro2(), coro3())\n```\n\n关键点：\n- 接收多个 awaitable（协程、Task、Future 都行），**并发执行**，按传入顺序返回结果列表。\n- 返回一个 Future，`await` 它拿到结果列表。\n- 默认 `return_exceptions=False`：**任何一个抛异常，gather 立刻抛该异常**，但其他任务仍在后台跑（不会自动取消）。\n- `return_exceptions=True`：异常作为结果元素返回，不中断。\n\n## 3. 常见组合与对比\n\n| 场景 | 写法 |\n|---|---|\n| 并发跑多个、要全部结果 | `await asyncio.gather(a(), b(), c())` |\n| 并发跑多个、要单独控制/取消 | `tasks = [asyncio.create_task(x()) for x in ...]` 再 `await asyncio.gather(*tasks)` |\n| 只跑一个、要能取消 | `t = asyncio.create_task(coro()); ...; t.cancel()` |\n\n**面试高频追问**：`gather` 内部其实也会把传入的协程用 `ensure_future` 包成 Task，所以\"gather 是并发、create_task 是串行\"是**错的**——两者都能并发。区别在于**粒度**：`create_task` 管单个任务的生命周期，`gather` 管一批任务的聚合等待。\n\n## 4. 一个容易踩的坑\n\n```python\n# 错误：gather 抛异常后，其他任务变成\"孤儿\"，可能泄漏\nawait asyncio.gather(t1(), t2())\n\n# 更稳：用 TaskGroup（Python 3.11+），一个失败自动取消其余\nasync with asyncio.TaskGroup() as tg:\n    tg.create_task(t1())\n    tg.create_task(t2())\n```\n\n---\n\n要不要我接着问一个**追问**，看看你对取消语义（`cancel()` 后 `await` 会抛 `CancelledError`）的理解？还是你想先练别的题？",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1442.3,
+          "latency_ms": 6154.5,
+          "usage": {
+            "input_tokens": 434,
+            "output_tokens": 696,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 111,
+            "output_tokens": 689,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 323,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "Python 里 asyncio 的 gather 和 create_task 有什么区别？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_07",
+      "tags": [
+        "career_plan"
+      ],
+      "conversation_id": "ff3c2d99-7d74-4116-af60-c41ad93779a6",
+      "turns": [
+        {
+          "ok": true,
+          "text": "2027 届（预计 2027 年 6 月毕业）的暑期实习，指的是 **2026 年暑期** 的实习，也就是大三升大四那个暑假。时间线大致如下：\n\n**关键时间节点**\n- **2025 年 12 月–2026 年 2 月**：大厂暑期实习提前批陆续开启（字节、腾讯、阿里等常在 2–3 月启动，部分提前批更早）\n- **2026 年 3–4 月**：暑期实习正式批高峰，笔试面试最密集\n- **2026 年 5–6 月**：补录、中小厂和部分大厂仍在招\n- **2026 年 7–8 月**：实习入职\n\n**建议的准备节奏**\n1. **现在–2025 年 10 月（打基础）**：刷完数据结构与算法基础题（LeetCode 热题 100 起步），把一门主力语言（Java/C++/Go）和一门后端/前端技术栈学扎实，做 1–2 个能讲清楚的项目。\n2. **2025 年 11 月–2026 年 1 月（专项突破）**：按目标岗位补八股（操作系统、网络、数据库、框架原理），开始按公司真题刷题，准备简历。\n3. **2026 年 1–2 月（投递准备）**：简历定稿，做 2–3 次模拟面试，提前批一开就投。\n4. **2026 年 3 月起（实战）**：边投边面，笔试面试同步推进，复盘每场面试。\n\n**一句话结论**：笔试面试的“正式准备”建议从 **2025 年 11 月** 开始，但算法和技术栈的积累要**从现在就开始**，因为提前批在 2026 年 2 月前后就会来，临时抱佛脚来不及。\n\n你现在大几、目标岗位方向是什么（后端/前端/算法/测试）？我可以帮你把节奏再细化到月。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1537.1,
+          "latency_ms": 3659.0,
+          "usage": {
+            "input_tokens": 449,
+            "output_tokens": 465,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 116,
+            "output_tokens": 458,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 333,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "2027 届软件工程学生，一般什么时候开始准备暑期实习的笔试和面试比较合适？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_08",
+      "tags": [
+        "concept"
+      ],
+      "conversation_id": "514b375e-e59e-454c-92ec-8b4cae864364",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# SSE（Server-Sent Events）\n\n## 是什么\n\nSSE 是一种**服务器单向推送**技术，基于普通 HTTP 长连接。客户端用 `EventSource` 发起一个 GET 请求，服务器保持响应不结束，持续以 `text/event-stream` 格式往这条连接里写数据。\n\n```\nGET /stream HTTP/1.1\nAccept: text/event-stream\n\nHTTP/1.1 200 OK\nContent-Type: text/event-stream\n\ndata: {\"msg\":\"hello\"}\n\ndata: {\"msg\":\"world\"}\n\n```\n\n浏览器端：\n\n```js\nconst es = new EventSource('/stream');\nes.onmessage = e => console.log(e.data);\n```\n\n几个关键特性：\n- **自动重连**：连接断了浏览器会自动重连，还能通过 `retry:` 字段控制间隔\n- **事件 ID**：服务器发 `id:`，重连时浏览器带 `Last-Event-ID` 头，方便续传\n- **纯文本协议**：只能传 UTF-8 文本，二进制要自己 base64\n- **走 HTTP**：天然复用 Cookie、鉴权头、代理、CDN、HTTP/2 多路复用\n\n## SSE vs WebSocket\n\n| 维度 | SSE | WebSocket |\n|---|---|---|\n| 方向 | 服务器 → 客户端**单向** | **双向**全双工 |\n| 协议 | 普通 HTTP（`text/event-stream`） | 先 HTTP 升级，之后是独立 `ws://` 协议 |\n| 数据格式 | 仅 UTF-8 文本 | 文本 + 二进制帧 |\n| 重连 | **浏览器内置自动重连** | 需自己实现心跳 + 重连 |\n| 鉴权 | 复用 Cookie / Header，简单 | 握手时可带 Cookie，但后续帧无 Header，常靠 token 或首帧鉴权 |\n| 代理/防火墙 | 就是 HTTP，几乎无阻碍 | 部分企业代理会拦 Upgrade |\n| 连接数限制 | HTTP/1.1 下同域约 6 条（HTTP/2 缓解） | 不受此限 |\n| 服务端复杂度 | 低，一个 HTTP handler 即可 | 需维护连接状态、心跳、粘包处理 |\n| 典型场景 | 通知、日志流、AI 流式输出、股票行情 | 聊天、协同编辑、游戏、实时双向交互 |\n\n## 选型建议（面试常问）\n\n- **只需要服务器推**（AI 打字机效果、进度推送、消息通知）→ 选 SSE，实现简单、自动重连、走 HTTP 不折腾\n- **需要客户端频繁上行**（聊天、协作、游戏）→ 选 WebSocket\n- 注意 SSE 的坑：HTTP/1.1 同域连接数限制、只能文本、单向；WebSocket 的坑：要自己做重连和心跳、代理兼容性、鉴权设计\n\n一句话总结：**SSE 是\"HTTP 上的单向推送 + 自动重连\"，WebSocket 是\"升级后的双向长连接\"**。现在很多 AI 产品的流式输出用的就是 SSE（比如 OpenAI 的 `stream: true` 返回的就是 SSE 格式）。\n\n需要我接着问一道相关的面试追问吗？比如\"SSE 在 HTTP/1.1 下连接数限制怎么解决\"或\"WebSocket 怎么做断线重连\"。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 1104.3,
+          "latency_ms": 4279.1,
+          "usage": {
+            "input_tokens": 422,
+            "output_tokens": 734,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 107,
+            "output_tokens": 727,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 315,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "什么是 SSE？SSE 和 WebSocket 有什么区别？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_09",
+      "tags": [
+        "study"
+      ],
+      "conversation_id": "3cbcc398-cab9-47ff-bdd3-fb3bd213d5d3",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# 一、每天刷几道合理\n\n**结论：每天 2–3 道新题 + 复习 1–2 道旧题，持续 8–12 周，比一天刷 10 道然后断更有效得多。**\n\n具体按阶段分：\n\n| 阶段 | 每天新题 | 重点 |\n|---|---|---|\n| 第 1–3 周（打基础） | 2 道 | 数组/哈希/双指针/字符串，先把「写代码不卡壳」练出来 |\n| 第 4–8 周（专题） | 2–3 道 | 按专题刷，一个专题连刷 5–8 天 |\n| 第 9–12 周（冲刺） | 1–2 道新题 + 2 道旧题重做 | 高频题 + 限时模拟 |\n\n几个关键约束，比「刷几道」更重要：\n\n1. **一道题的时间上限 30–40 分钟**。超时就看题解，看完**合上题解自己重写一遍**，写不出来说明没懂，标记为「明天重做」。\n2. **必须建错题本**（Notion/飞书表格都行），字段：题目、考点、我的思路卡在哪、正确思路一句话、重做日期。**没有错题本的刷题量基本等于零。**\n3. **复习优先于新题**。每周至少留 1 天只做旧题重做。面试考的是「见过就能写对」，不是「见过多少」。\n4. **不要按题号顺序刷**，也不要一上来刷 Hard。按专题刷，同一类题连做才能形成模式识别。\n\n一个可执行的周节奏：\n- 周一至周五：每天 2 新 + 1 旧\n- 周六：只重做本周错题（3–5 道）\n- 周日：休息或补 1 道中等题\n\n---\n\n# 二、动态规划入门顺序\n\n**核心原则：先建立「状态定义 + 转移方程」的肌肉记忆，再谈优化。不要一上来碰背包和区间 DP。**\n\n## 第 0 步：先确认前置（1–2 天）\nDP 卡住的人 80% 是递归/记忆化不熟。先做：\n- 递归基础：`509 斐波那契`、`70 爬楼梯`（先用纯递归写，再改记忆化）\n- 理解「重叠子问题」和「最优子结构」这两个词到底指什么\n\n## 第 1 阶段：一维线性 DP（3–4 天）\n目标：能独立写出状态定义和转移方程。\n1. `70 爬楼梯`\n2. `198 打家劫舍`\n3. `53 最大子数组和`\n4. `746 使用最小花费爬楼梯`\n5. `213 打家劫舍 II`（环形，练「拆成两种情况」）\n\n## 第 2 阶段：二维 / 网格 DP（3–4 天）\n1. `62 不同路径`\n2. `64 最小路径和`\n3. `63 不同路径 II`（带障碍，练边界处理）\n4. `221 最大正方形`\n\n## 第 3 阶段：字符串 DP（4–5 天）\n1. `1143 最长公共子序列`（**这是字符串 DP 的母题，务必吃透**）\n2. `72 编辑距离`\n3. `300 最长递增子序列`（顺带学 O(n log n) 的优化）\n4. `5 最长回文子串`\n\n## 第 4 阶段：背包（5–6 天，最容易劝退，慢一点）\n顺序必须是：**0-1 背包 → 完全背包 → 组合/排列变体**\n1. `416 分割等和子集`（0-1 背包判定）\n2. `494 目标和`\n3. `322 零钱兑换`（完全背包，求最少个数）\n4. `518 零钱兑换 II`（完全背包，求方案数 —— 和 322 对比着做，理解「组合 vs 排列」）\n5. `139 单词拆分`\n\n## 第 5 阶段：进阶（可选，面试前 2 周再看）\n- 区间 DP：`516 最长回文子序列`\n- 状态机 DP：`309 买卖股票的最佳时机含冷冻期`\n- 树形 DP：`337 打家劫舍 III`\n\n## 每道题的标准做法（很重要）\n1. 先写**暴力递归**，确认思路对\n2. 加**记忆化**（memo）\n3. 改**自底向上**的 dp 数组\n4. 最后想**能不能压缩空间**（滚动数组）\n5. 在错题本写一句话：**「状态 dp[i] 表示 ___，转移是 ___」**\n\n第 5 步是唯一能让你在面试现场 3 分钟内写出转移方程的东西。\n\n---\n\n# 三、给你的两条提醒\n\n- **刷题量不是简历上的加分项**。面试官只关心你能不能现场把中等题写对、讲清复杂度。每天 2 道坚持 3 个月 ≈ 180 道，足够覆盖校招 90% 的算法面。\n- **别把刷题当主线**。校招真正的分水岭是**项目经历能不能讲透**（为什么这么设计、遇到什么问题、怎么权衡）。建议刷题时间控制在每天 1.5–2 小时，其余时间留给项目和八股。\n\n需要的话，我可以帮你排一份 8 周的刷题 + 项目并行计划表，或者直接开始模拟面试（一次一题）。",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 999.1,
+          "latency_ms": 10137.1,
+          "usage": {
+            "input_tokens": 446,
+            "output_tokens": 1257,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 115,
+            "output_tokens": 1250,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 331,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "LeetCode 算法题每天刷几道比较合理？动态规划入门按什么顺序刷？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "chat_10",
+      "tags": [
+        "concept",
+        "boundary"
+      ],
+      "conversation_id": "b31cc1c2-f878-46a2-aedb-8a2440324846",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# Docker 镜像 vs 容器\n\n## 一、核心区别\n\n| 维度 | 镜像（Image） | 容器（Container） |\n|---|---|---|\n| 本质 | 只读的模板/快照 | 镜像的运行实例（镜像 + 一层可写层） |\n| 状态 | 静态、不可变 | 动态、有生命周期（created/running/exited） |\n| 类比 | 类（class）/ 安装包 | 对象（object）/ 运行中的进程 |\n| 存储 | 分层只读（layers） | 镜像层 + 顶层可写层（container layer） |\n| 数量关系 | 一个镜像可启动多个容器 | 一个容器只基于一个镜像 |\n\n一句话：**镜像是\"菜谱\"，容器是\"按菜谱做出来的那盘菜\"**。容器里的一切改动（写文件、装包）只落在自己的可写层，容器删掉就没了，镜像本身不受影响。\n\n## 二、为什么改代码要重新 build\n\n关键在于：**镜像在 build 那一刻就把代码\"烤\"进去了**。\n\n1. `docker build` 执行 `COPY . /app` 时，代码被复制进镜像的某一层，这一层是**只读**的。\n2. 容器启动后跑的是镜像里那份代码的副本，你在宿主机改 `src/main.py`，容器里那份**不会自动变**（除非你用了 volume 挂载）。\n3. 所以要让新代码生效，必须重新 build 生成新镜像，再重新 run 新容器。\n\n## 三、两个容易踩的点\n\n**1. 构建缓存（build cache）**\nDocker 按 Dockerfile 指令逐层缓存。如果 `COPY . /app` 在 `RUN pip install` 之前，改一行代码就会让后面所有层缓存失效，每次都要重装依赖。**正确顺序是先拷依赖清单、装依赖，再拷源码**：\n\n```dockerfile\nCOPY requirements.txt .\nRUN pip install -r requirements.txt   # 依赖不变时这层走缓存\nCOPY . .                              # 只有这层失效，重建很快\n```\n\n**2. 开发时不想每次 build**\n用 bind mount 把本地代码挂进容器，改代码即时生效：\n\n```bash\ndocker run -v $(pwd):/app -p 8000:8000 myapp\n```\n\n但注意：这只适合**开发**。生产环境仍要 build 进镜像，保证可复现、可分发。\n\n## 四、面试可以补一句加分点\n\n> \"镜像分层 + 缓存机制决定了 Dockerfile 指令顺序直接影响构建速度；容器可写层是临时的，所以有状态数据要用 volume 持久化，而不是写在容器里。\"\n\n需要我接着问一个相关的追问（比如多阶段构建、镜像瘦身）来练一下吗？",
+          "intent": "chat",
+          "intents": [
+            "chat"
+          ],
+          "tools": [],
+          "ttft_ms": 685.7,
+          "latency_ms": 5019.7,
+          "usage": {
+            "input_tokens": 437,
+            "output_tokens": 616,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 112,
+            "output_tokens": 609,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 325,
+            "output_tokens": 7,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "Docker 镜像和容器有什么区别？为什么改了代码要重新 build 镜像？",
+          "expected_intent": "chat",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_01",
+      "tags": [
+        "bullet_polish"
+      ],
+      "conversation_id": "7ee87d2f-8f17-4951-9a1b-26eb6550ca24",
+      "turns": [
+        {
+          "ok": true,
+          "text": "这句话的问题很集中，我先逐条指出，再给改写示例。\n\n**问题诊断**\n\n1. **「负责后端开发」太笼统**——面试官看不出你负责的是哪个模块、独立完成还是协作、有没有技术决策权。\n2. **「用了 FastAPI 和数据库」是技术罗列，不是成果**——用了什么框架不构成竞争力，关键是解决了什么问题、达到什么效果。\n3. **「做了几个接口」量化为零**——「几个」是模糊词，接口数量、覆盖的业务场景、性能指标都没有。\n4. **缺少结果和影响**——没有 QPS、响应时间、数据量、上线效果、被谁使用等任何可验证的结果。\n5. **缺少难点/亮点**——没有体现你遇到的技术挑战（如并发、鉴权、数据一致性、性能优化）。\n\n**改写示例（按你实际情况选一个方向）**\n\n> 方向 A（偏业务交付）：\n> 「独立负责 XX 系统后端开发，基于 FastAPI + PostgreSQL 设计并实现 12 个 RESTful 接口，覆盖用户鉴权、订单创建与查询等核心链路；通过 JWT + Redis 实现登录态管理，接口平均响应时间从 300ms 优化至 80ms，支撑日均 5000+ 请求。」\n\n> 方向 B（偏技术深度）：\n> 「负责 XX 项目后端架构与开发，采用 FastAPI + MySQL 搭建服务，设计 8 个核心接口并编写单元测试（覆盖率 75%）；针对订单查询慢的问题引入索引与分页优化，P95 响应时间降低 60%，服务稳定运行 3 个月无故障。」\n\n> 方向 C（偏协作/工程化）：\n> 「作为 3 人团队后端负责人，基于 FastAPI + PostgreSQL 完成 XX 模块开发，交付 10+ 接口并接入 Swagger 文档；使用 Docker 容器化部署，配合 GitHub Actions 实现自动构建，将部署耗时从 20 分钟缩短至 3 分钟。」\n\n**改写前请先确认三件事**（这些数字必须真实，不能编）：\n1. 接口大概多少个？覆盖哪些业务功能？\n2. 数据库用的什么？有没有做过索引/查询优化？\n3. 有没有任何可量化的结果（响应时间、请求量、测试覆盖率、部署效率、用户数）？\n\n---\n\n为了给你更贴合的建议，先问一下：**你的目标岗位是什么？**（比如后端开发、全栈、还是偏数据/基础架构）另外这份简历上还有其他项目经历吗？我可以一起看。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 843.3,
+          "latency_ms": 3510.6,
+          "usage": {
+            "input_tokens": 498,
+            "output_tokens": 557,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 151,
+            "output_tokens": 547,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 347,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我改一下简历上这句项目经历：负责后端开发，用了 FastAPI 和数据库，做了几个接口。让它更有竞争力。",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_02",
+      "tags": [
+        "bullet_polish",
+        "multi_turn"
+      ],
+      "conversation_id": "1882da9d-1140-48f7-80fe-10c4d316eb2b",
+      "turns": [
+        {
+          "ok": true,
+          "text": "先别急着润色——**「基于 LangChain 做了一个聊天机器人」这句话本身信息量太少，直接改词藻只会变成「基于 LangChain 框架构建了智能对话机器人系统」这种空话**。要写出有说服力的项目描述，我需要先问清几件事：\n\n**1. 你的目标岗位是什么？**（比如：后端开发 / 算法工程 / AI 应用开发 / 全栈）——同一段项目，投不同岗位要突出的点完全不同。\n\n**2. 这个项目的几个关键事实：**\n- 用了什么模型？（OpenAI API / 本地部署的开源模型 / 其他）\n- 有没有做 RAG、工具调用（Function Calling）、多轮记忆、流式输出这些功能？还是只是「调 API + 存历史消息」？\n- 数据从哪来？有没有自己的知识库/文档？\n- 有没有部署上线？用户量、调用量、响应时间大概什么量级？\n- 你个人负责哪部分？是独立完成还是团队项目？\n\n**3. 有没有踩过坑？**（比如上下文长度超限、幻觉、检索召回不准、并发/超时、成本控制）——这类细节是简历里最值钱的部分，比「熟悉 LangChain」有说服力得多。\n\n---\n\n先给你一个**改写方向示例**，你可以对照看看自己缺哪些信息：\n\n> ❌ 原句：基于 LangChain 做了一个聊天机器人\n>\n> ✅ 示例（假设你做了 RAG + 部署）：\n> **企业文档问答机器人**（个人项目，LangChain + OpenAI API + FAISS）\n> - 基于 LangChain 搭建 RAG 问答链路，将 200+ 篇内部文档切分向量化存入 FAISS，实现语义检索增强生成，回答准确率较纯 Prompt 方案提升约 30%（人工评测 50 题）\n> - 实现多轮对话记忆与流式输出，通过滑动窗口裁剪历史上下文，将单次请求 token 消耗降低 40%\n> - 使用 FastAPI 封装服务并部署至 Docker，支持并发请求，P95 响应时间 < 3s\n\n看到区别了吗？**动词（搭建/实现/优化）+ 技术选型 + 量化结果**，而不是「基于 XX 做了 XX」。\n\n把你上面 3 个问题的答案发我，我帮你逐条改成能直接贴进简历的版本。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 812.1,
+          "latency_ms": 3345.2,
+          "usage": {
+            "input_tokens": 487,
+            "output_tokens": 519,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 147,
+            "output_tokens": 509,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 340,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我的简历项目写的是「基于 LangChain 做了一个聊天机器人」，感觉太单薄了，帮我润色一下",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "好，Milvus + BM25 混合检索是个实打实的亮点，比「用了 LangChain」值钱得多。但**光有技术名词还不够，简历里最缺的是「为什么这么做」和「效果如何」**。我先按现有信息给你一版，再用【】标出需要你补的量化数据。\n\n---\n\n**改写版（可直接用，方括号处待你填）：**\n\n> **智能文档问答系统**（个人项目｜LangChain + Milvus + BM25）\n> - 设计**向量检索 + BM25 关键词检索的混合召回方案**：用 Milvus 存储文档向量做语义召回，BM25 补充精确术语匹配，通过【RRF / 加权融合】合并两路结果，解决纯向量检索对专有名词、型号等精确查询召回不准的问题\n> - 针对【文档规模，如 500 篇 / 2 万 chunk】完成文档切分与 embedding 入库，调优 chunk size 与 top-k 参数，【召回率 / 命中率从 X% 提升到 Y%（人工评测 N 题）】\n> - 基于 LangChain 编排检索-生成链路，加入多轮对话记忆与【引用溯源 / 流式输出】，【P95 响应时间 X 秒】\n\n---\n\n**现在需要你补 4 个信息，补完我帮你把方括号全部填实：**\n\n1. **两路结果怎么融合的？** RRF（倒数排名融合）还是加权打分？权重怎么定的？\n2. **有没有对比数据？** 哪怕是你自己拿 20~50 个问题手工测的——纯向量 vs 混合检索，命中率/准确率差多少？**这是整段最核心的一句，没有它，「混合检索」就只是个名词。**\n3. **数据规模**：多少文档、多少 chunk、embedding 用的什么模型？\n4. **BM25 那路怎么实现的？** 自己写的还是用现成库（如 rank_bm25 / Elasticsearch）？中文分词怎么处理的（jieba？）——中文 BM25 的分词处理是个容易被追问的点，写清楚反而加分。\n\n另外提醒一句：**如果这个项目是课程作业或跟着教程做的，别写成「个人项目」以外的夸大表述**，面试官一问「为什么选 Milvus 不用 FAISS」就露馅了。你当时选型有理由吗？有的话也告诉我，可以写进描述里。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 1143.7,
+          "latency_ms": 3783.6,
+          "usage": {
+            "input_tokens": 1173,
+            "output_tokens": 539,
+            "cache_read": 768
+          },
+          "answer_usage": {
+            "input_tokens": 686,
+            "output_tokens": 529,
+            "cache_read": 512
+          },
+          "classify_usage": {
+            "input_tokens": 487,
+            "output_tokens": 10,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "我实际用 Milvus 做了向量检索，还加了 BM25 混合检索，帮我按这个重写一版",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_03",
+      "tags": [
+        "self_intro"
+      ],
+      "conversation_id": "003c353e-0421-4d5f-a3d8-b57fcff96862",
+      "turns": [
+        {
+          "ok": true,
+          "text": "可以，但先确认一下：你目标岗位是**后端、前端、测试还是算法**？不同方向自我评价的侧重点不一样。\n\n先给你一个**通用版**示例（约100字），你告诉我方向后我再帮你定制：\n\n> 软件工程专业应届生，具备扎实的编程基础与快速学习能力。在校期间独立完成过2个完整项目，熟悉需求分析、接口设计与联调测试全流程，能阅读英文技术文档并快速上手新框架。习惯用文档和复盘沉淀经验，遇到问题先定位再动手，愿意在团队中承担具体开发任务并持续迭代。\n\n这段的写法逻辑：\n- **学习能力**用“快速上手新框架、读英文文档、复盘沉淀”来体现，不说“学习能力强”这种空话\n- **项目经验**用“2个完整项目+全流程”来量化，比“参与过多个项目”具体\n- 结尾落到**可执行的态度**，而不是“吃苦耐劳、有责任心”\n\n你把目标岗位和简历里的项目数量/技术栈发我，我帮你改成更贴合岗位的版本。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 1059.5,
+          "latency_ms": 2493.7,
+          "usage": {
+            "input_tokens": 487,
+            "output_tokens": 244,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 147,
+            "output_tokens": 234,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 340,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我写一段 100 字左右的软件工程应届生自我评价，突出学习能力和项目经验，不要空话",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_04",
+      "tags": [
+        "boundary",
+        "skills_section"
+      ],
+      "conversation_id": "63c1db25-1e0d-42de-b8f9-9dd42bbfedb9",
+      "turns": [
+        {
+          "ok": true,
+          "text": "会，而且问题不在“精通”这个词本身，而在**三个词并列却没有证据支撑**。面试官看到「精通 Python、熟悉 Java、了解 C++」的第一反应是：这人是不是随便写的？因为“精通”在中文简历里已经被滥用到几乎等于“我会一点”，而“了解 C++”又显得心虚。三个层级混在一起，反而暴露了你没有认真想过自己到底会什么。\n\n**技能清单的措辞原则：**\n1. **用“熟练/熟悉/了解”三级就够，别用“精通”**，除非你能扛住深挖（比如能讲清 GIL、内存模型、STL 源码级别的问题）。\n2. **每个技能后面挂一个证据**：项目、课程、代码量、用过的具体库/框架。没有证据的技能不如不写。\n3. **按岗位相关性排序**，把目标岗位最需要的放最前面。\n4. **区分“语言”和“工具/框架”**，别把 Python 和 Git 混在一行。\n\n**改写示例（假设你投后端/数据方向）：**\n\n> ❌ 精通 Python、熟悉 Java、了解 C++；熟悉 MySQL、Redis、Git、Linux\n\n> ✅ **编程语言**：Python（主力，累计 8000+ 行，熟悉 asyncio / Flask / pandas）；Java（课程项目与实习中使用，熟悉 Spring Boot 基础）；C++（数据结构课程，能读写 STL）\n> **数据库与工具**：MySQL（索引与慢查询优化实践）、Redis（缓存与分布式锁）、Git、Linux 常用命令\n\n注意：数字（行数、项目数）要真实，面试官会追问“8000 行怎么统计的”，你要能答上来。\n\n---\n\n现在进入正题。**你的目标岗位是什么？**（比如：后端开发 / 前端 / 算法 / 数据开发 / 测试开发，校招还是实习）告诉我之后，把简历贴上来，我给你逐条诊断并给改写示例。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 822.9,
+          "latency_ms": 3160.1,
+          "usage": {
+            "input_tokens": 495,
+            "output_tokens": 433,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 150,
+            "output_tokens": 423,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 345,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "简历里写「精通 Python、熟悉 Java、了解 C++」会不会显得不专业？技能清单部分应该怎么措辞？",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_05",
+      "tags": [
+        "star"
+      ],
+      "conversation_id": "1b555b9f-9452-434c-85c1-2d1fbd56e1a7",
+      "turns": [
+        {
+          "ok": true,
+          "text": "先确认一下目标岗位，这样改写才能往岗位要求上靠。你投的是哪类岗位？（比如后端开发、前端、测试、产品、数据等）\n\n另外，STAR 改写需要几个你原文里没给的信息，麻烦补充：\n\n1. **S（情境）**：社团是什么性质？这场讲座是年度活动还是临时起意？之前同类活动大概多少人参加？\n2. **T（任务）**：你在这个活动里的角色和指标是什么？是\"负责人\"还是\"协调场地和嘉宾\"这一块？有没有被要求的人数目标？\n3. **A（行动）**：你具体做了哪些动作？比如怎么找嘉宾、怎么谈场地、怎么宣传、遇到什么卡点怎么解决的？\n4. **R（结果）**：200 多人是到场人数还是报名人数？和往届/预期比如何？有没有额外结果（比如后续合作、复盘沉淀、被社团复用）？\n\n先给你一个**基于现有信息的粗改示例**，你可以对照着补细节：\n\n> 在 XX 社团担任 XX 角色期间，负责组织一场面向全校的 XX 主题讲座（S）。需要在有限预算和两周筹备期内完成嘉宾邀请、场地协调与宣传招募（T）。我主动联系并确认了 X 位嘉宾，协调到可容纳 XX 人的场地，通过 XX 渠道做宣传并跟进报名（A）。最终到场 200+ 人，超出预期 XX%，活动后 XX（R）。\n\n把上面 4 点补给我，我再帮你改成能直接放进简历的版本，并顺带指出这段经历在简历里怎么写才不显得\"只是办了个活动\"。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 794.1,
+          "latency_ms": 2799.4,
+          "usage": {
+            "input_tokens": 508,
+            "output_tokens": 358,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 154,
+            "output_tokens": 348,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 354,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我把这段校园经历用 STAR 法则改写一下：我在学校社团负责组织讲座，协调了场地和嘉宾，最后来了 200 多人",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_06",
+      "tags": [
+        "review"
+      ],
+      "conversation_id": "0d89d8fe-280e-4bb5-9a42-84e86f383f1f",
+      "turns": [
+        {
+          "ok": true,
+          "text": "先确认一下目标岗位，再给具体建议：你投的是**Java 后端**、**Go 后端**，还是不限语言的后端实习？另外这两个项目里，哪个是你投入时间更多、能讲清细节的？\n\n在你回答前，我先给一个通用判断：\n\n**取舍原则**\n- 课设图书管理系统：如果只是增删改查 + 单表操作，含金量偏低，但**可以保留**，前提是能挖出技术点（权限、事务、并发借阅、缓存）。\n- 跟教程做的商城：**不建议原样保留**。教程项目最大的问题是“人人都有、讲不出自己的决策”。要么深度改造后保留，要么换成一个自己从零设计的小项目。\n\n**两条路**\n1. 只留一个但做深：把商城改造成有自己设计痕迹的版本（比如自己加库存超卖处理、订单状态机、异步扣减），简历上只写这一个 + 图书系统做补充。\n2. 两个都留但重新定位：图书系统写成“并发与权限设计”，商城写成“高并发下单链路”，避免两个都是 CRUD。\n\n**改写示例（对比）**\n\n❌ 原句（典型教程味）：\n> 基于 SpringBoot + MyBatis 开发商城系统，实现商品展示、购物车、订单管理等功能。\n\n✅ 改写：\n> 独立完成商城下单链路：采用 Redis 预扣库存 + 数据库乐观锁兜底解决超卖，压测 200 并发下无超卖；订单状态用状态机管理，避免非法流转。\n\n❌ 原句：\n> 开发图书管理系统，实现图书借阅、归还、用户管理功能。\n\n✅ 改写：\n> 设计借阅并发控制：同一本书借阅时用数据库行锁 + 借阅记录唯一约束，防止重复借出；基于 RBAC 实现管理员/读者权限隔离。\n\n**关键提醒**：每条项目描述尽量带“问题 → 方案 → 结果（数字）”，没有数字的尽量补一个（并发数、QPS、响应时间、数据量）。\n\n你先告诉我目标语言栈和哪个项目更熟，我再帮你定最终取舍和逐条改写。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 1074.1,
+          "latency_ms": 3587.3,
+          "usage": {
+            "input_tokens": 498,
+            "output_tokens": 475,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 151,
+            "output_tokens": 465,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 347,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我诊断一下简历项目部分：投后端实习，现在放了课设图书管理系统和一个跟教程做的商城，该怎么取舍和修改？",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_07",
+      "tags": [
+        "quantify"
+      ],
+      "conversation_id": "9a162ed8-41fa-4c50-98b6-712107fb0b99",
+      "turns": [
+        {
+          "ok": true,
+          "text": "先确认一下：你的目标岗位是前端开发（小程序方向）吗？另外这条经历里，你实际能拿到哪些数字——比如页面加载从多少秒降到多少秒、改了几个页面、修了多少个 bug、有没有埋点或性能工具的数据？有数字我帮你直接嵌进去，没有的话我给你几个\"可回填\"的模板句。\n\n先给改写方向，你对照填：\n\n**问题诊断**\n1. \"参与\"太虚，看不出你负责的边界（是独立开发还是打下手）。\n2. \"优化了页面加载速度\"没有前后对比，等于没说。\n3. \"修复了一些 bug\"数量、类型、影响都不明，HR 无法判断难度。\n4. 缺少技术手段，看不出你用什么方法做到的。\n\n**改写示例（按你实际情况选/填）**\n\n- 负责 XX 小程序 X 个核心页面（首页/订单/个人中心）的前端开发，独立完成 XX 功能模块，上线后覆盖 XX 日活用户。\n- 通过图片懒加载 + 分包加载 + 接口合并，将首页首屏加载时间从 X.Xs 降至 X.Xs（降幅 XX%），Lighthouse 性能分从 XX 提升至 XX。\n- 排查并修复 XX 个线上 bug，其中包含 XX 类（如 iOS 端滚动穿透、支付回调状态不同步），平均修复周期 X 天，线上报错率下降 XX%。\n\n**如果实在没有数据**，用可验证的替代量：\n- 页面数、功能模块数、代码行数/组件数\n- 修复 bug 的个数与典型类型\n- 优化前后的定性对比 + 你用的具体技术手段（分包、懒加载、CDN、防抖节流等）\n\n你把真实数字（哪怕是\"3 个页面\"\"5 个 bug\"\"首屏从 3s 到 1.5s\"这种量级）发我，我帮你定稿成一句完整的简历条目。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 724.3,
+          "latency_ms": 3027.9,
+          "usage": {
+            "input_tokens": 486,
+            "output_tokens": 429,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 147,
+            "output_tokens": 419,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 339,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "这段描述怎么改得更量化？「参与公司小程序前端开发，优化了页面加载速度，修复了一些 bug」",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_08",
+      "tags": [
+        "multi_turn",
+        "shorten"
+      ],
+      "conversation_id": "266bd730-0232-41c3-b549-d54867c452d0",
+      "turns": [
+        {
+          "ok": true,
+          "text": "先确认一下目标岗位，这样润色方向才准确：\n\n**你主要投什么岗位？** 比如后端开发（Java/Go/C++）、数据开发、全栈，还是其他？另外这是实习还是校招？\n\n---\n\n不过先给你一个通用版本的改写思路，等你确认岗位后我再针对性调整。\n\n**原句问题：**\n1. 「熟悉」太虚，没有证据支撑，面试官无法判断深度\n2. 「做过慢查询优化」没有结果，不知道优化前后差多少\n3. 缺少技术细节：用了什么手段（执行计划？索引设计？覆盖索引？分页优化？）\n\n**改写示例（后端方向）：**\n\n> 熟悉 MySQL InnoDB 存储引擎，理解 B+ 树索引结构、聚簇/二级索引、覆盖索引与最左前缀原则；了解事务隔离级别与 MVCC 实现原理。\n>\n> 针对订单列表接口慢查询（P99 约 1.2s），通过 `EXPLAIN` 分析执行计划，定位全表扫描与回表问题，建立联合索引并改写分页查询，将 P99 降至 80ms，QPS 提升约 5 倍。\n\n**关键点：** 数字要真实，面试官一定会追问「怎么定位的」「为什么这个索引有效」「联合索引字段顺序为什么这么排」，你要能答上来。\n\n---\n\n告诉我目标岗位和实习/校招，我再给你 3~5 条完整建议。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 705.1,
+          "latency_ms": 2347.4,
+          "usage": {
+            "input_tokens": 463,
+            "output_tokens": 320,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 139,
+            "output_tokens": 310,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 324,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我润色简历：熟悉 MySQL 索引和事务，做过慢查询优化",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "30 字以内版本：\n\n> 熟悉 MySQL 索引与事务，主导慢查询优化，P99 从 1.2s 降至 80ms\n\n数一下：约 29 字（含标点）。信息密度够，有技术点、有结果。\n\n**但提醒一句：** 压缩后丢掉了「怎么做的」，面试官看到数字一定会追问。你心里要备好这段展开：\n\n- 怎么发现慢查询的（慢日志 / 监控告警）\n- 用什么手段定位（`EXPLAIN` 看 type、rows、Extra）\n- 具体改了什么（联合索引字段顺序、覆盖索引避免回表、深分页改游标）\n- 为什么有效（最左前缀、回表次数减少）\n\n如果简历空间还够，建议用两行版本（约 50 字），把手段也带上，可信度更高：\n\n> 熟悉 MySQL 索引与事务；通过 EXPLAIN 定位全表扫描，建联合索引+改写分页，慢查询 P99 从 1.2s 降至 80ms\n\n你选哪个版本？另外目标岗位还没告诉我，确认后我把整份简历其他条目也按这个密度过一遍。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 1154.2,
+          "latency_ms": 2540.1,
+          "usage": {
+            "input_tokens": 937,
+            "output_tokens": 267,
+            "cache_read": 512
+          },
+          "answer_usage": {
+            "input_tokens": 470,
+            "output_tokens": 258,
+            "cache_read": 256
+          },
+          "classify_usage": {
+            "input_tokens": 467,
+            "output_tokens": 9,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "能不能把刚才那条压缩到 30 个字以内，放在一页简历里",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_09",
+      "tags": [
+        "honesty"
+      ],
+      "conversation_id": "d7a4911d-6a6a-4f92-ad96-667abcc36e6d",
+      "turns": [
+        {
+          "ok": true,
+          "text": "不合适。「独立负责」在面试里是硬伤——面试官一追问“这个模块你具体怎么设计的、为什么这么选”，共同完成的人很容易露馅，一旦被判定为夸大，整份简历的可信度都会打折。而且课设本身不是减分项，夸大才是。\n\n**如实又有竞争力的写法，核心是：把“独立负责”换成“我具体做了什么 + 产出是什么”。** 团队项目里，面试官真正想看的是你的个人贡献边界，而不是你有没有单干。\n\n改写示例（假设你们三人做的是一个图书管理系统，你负责后端接口和数据库设计）：\n\n> - 3 人课程项目「图书管理系统」，负责后端接口与数据库设计（占项目工作量约 50%）：设计 8 张表的 ER 模型，基于 Spring Boot 实现 20+ RESTful 接口，支持借阅/归还/逾期计算\n> - 与前端同学联调接口，编写 Swagger 文档并推动统一返回格式，联调阶段接口返工率从首版的 40% 降到 10% 以内\n\n几个可用的表达模板：\n- **“X 人项目中负责 Y 模块”** —— 直接交代团队规模和个人边界，反而显得坦诚\n- **“主导/牵头 Z 部分”** —— 只在你确实是该部分主要负责人时用\n- **“独立完成 A，与 B 同学协作完成 C”** —— 混合场景最稳的写法\n- 用**量化产出**（接口数、表数、性能提升、返工率）替代形容词，比“独立负责”更有说服力\n\n一个判断标准：**你写的每一句，都要能在面试里被追问三层细节而不心虚。** 如果某个模块你只写了代码没做设计，就写“实现”，别写“设计”。\n\n---\n\n为了给你更具体的建议，先确认一下：**你的目标岗位是什么？**（比如后端开发、前端、算法、测试等）另外方便的话，把你简历里这条“独立负责”的原文贴出来，我帮你逐句改。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 984.9,
+          "latency_ms": 3416.3,
+          "usage": {
+            "input_tokens": 501,
+            "output_tokens": 446,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 152,
+            "output_tokens": 436,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 349,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "简历里写「独立负责」但其实是跟同学一起做的课设，这样写合适吗？怎么如实又有竞争力地表达分工？",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rr_10",
+      "tags": [
+        "cliche"
+      ],
+      "conversation_id": "c67691c7-4561-4ccd-bdc0-a92c0f5ecff5",
+      "turns": [
+        {
+          "ok": true,
+          "text": "可以。先给你一个改写公式，再给示例。\n\n**改写公式：** 用「具体经历 + 可量化结果 + 与岗位相关的能力」替代形容词。套话本身不传递信息，面试官无法验证，也无法据此判断你是否适合。\n\n**示例（假设你投的是后端开发实习）：**\n\n原句：\n> 吃苦耐劳、性格开朗、热爱编程。\n\n改写后：\n> 热爱编程：课余独立完成一个基于 Spring Boot + MySQL 的图书管理系统，支持 200+ 条记录的增删改查与分页查询，代码托管在 GitHub（附链接）。  \n> 吃苦耐劳：在 XX 项目中连续两周每天投入 4 小时排查并发下单的库存超卖问题，最终通过加锁方案将压测下的超卖率从 8% 降到 0。  \n> 性格开朗：担任班级技术分享会主讲 3 次，累计面向 40+ 同学讲解 Git 工作流与调试技巧，反馈评分 4.8/5。\n\n**要点：**\n1. 每条套话后面必须跟一个**能被追问**的事实，面试官能顺着问下去，说明这条写对了。\n2. 数字不一定要大，但要真实、可核对（项目规模、时长、人数、提升幅度）。\n3. 三条不要平均用力，挑跟目标岗位最相关的 1~2 条展开，其余可删。\n\n不过要给你更贴合的建议，我需要先确认：**你目标投的是什么岗位（前端/后端/算法/测试等）？** 另外把你现在的自我评价原文发我，我按你的真实经历帮你逐条改写。",
+          "intent": "resume_review",
+          "intents": [
+            "resume_review"
+          ],
+          "tools": [],
+          "ttft_ms": 681.5,
+          "latency_ms": 2699.3,
+          "usage": {
+            "input_tokens": 499,
+            "output_tokens": 360,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 151,
+            "output_tokens": 350,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 348,
+            "output_tokens": 10,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我把自我评价里「吃苦耐劳、性格开朗、热爱编程」这种套话改成有具体事实支撑的描述，可以举个例子",
+          "expected_intent": "resume_review",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_01",
+      "tags": [
+        "start",
+        "python"
+      ],
+      "conversation_id": "7fc9992c-737d-4c76-8593-c44379cd943e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好的，我们开始。我是今天的面试官，岗位是 Python 后端实习。\n\n**第一题：**\n\n请先做一个 1 分钟左右的自我介绍，重点讲一下你和 Python 后端相关的经历——做过什么项目、用了哪些技术栈、你在里面具体负责什么。\n\n（说完我会根据你的回答继续追问。）",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 869.9,
+          "latency_ms": 1439.0,
+          "usage": {
+            "input_tokens": 464,
+            "output_tokens": 74,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 132,
+            "output_tokens": 66,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 332,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我们来一场 Python 后端实习的模拟面试，你是面试官，现在请出第一道题",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_02",
+      "tags": [
+        "java",
+        "multi_turn"
+      ],
+      "conversation_id": "0cd564df-cfdf-4493-aadf-b27532a9f1f8",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好的，我们开始 Java 后端一面模拟。我会一次问一个问题，你回答后我再点评或追问，最后给总评。\n\n**第 1 题：**\n\n请你说说 MySQL 中 B+ 树索引的结构特点，以及为什么 InnoDB 选择 B+ 树而不是 B 树或哈希表作为索引结构？",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 804.1,
+          "latency_ms": 1502.0,
+          "usage": {
+            "input_tokens": 443,
+            "output_tokens": 81,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 125,
+            "output_tokens": 72,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 318,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "模拟一下 Java 后端一面，先从 MySQL 索引问起",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "你的回答方向是对的，但有几个关键点没说清楚，面试官大概率会继续追问。我先点评一下：\n\n**说得好的地方：**\n- 提到“层高比较低”——这是 B+ 树的核心优势之一，方向正确。\n- 提到“叶子节点存数据、叶子之间有链表”——范围查询的关键点抓到了。\n\n**需要补强的地方：**\n1. **“非叶子节点存索引键和指针”** 这句不够准确。B+ 树的非叶子节点只存键和指针，**不存数据**；而 B 树的非叶子节点也存数据。这正是 B+ 树单页能放更多键、层高更低的原因，你没点出来。\n2. **“叶子节点存数据”** 要区分：InnoDB 里聚簇索引的叶子存整行数据，二级索引的叶子存主键值。这个区分是高频考点。\n3. **为什么不用哈希表** 完全没答。哈希不支持范围查询、不支持排序、无法利用最左前缀，这些要提。\n4. **为什么不用 B 树** 也没正面回答，核心就是“非叶子不存数据 → 扇出更大 → 层高更低 → 磁盘 IO 更少”。\n\n**参考改写：**\n> B+ 树非叶子节点只存键和指针、不存数据，所以单个 16KB 页能放更多键，扇出大、树更矮，一般 3~4 层就能支撑千万级数据，磁盘 IO 少。所有数据都在叶子节点，且叶子节点用双向链表相连，范围查询和排序只需顺序扫描叶子。InnoDB 的聚簇索引叶子存整行，二级索引叶子存主键值。不用哈希是因为哈希只支持等值查询，不支持范围、排序和最左前缀；不用 B 树是因为 B 树非叶子也存数据，扇出小、层高更高，且范围查询要中序遍历，效率不如 B+ 树的叶子链表。\n\n---\n\n**第 2 题（追问）：**\n\n既然你提到二级索引叶子存主键值，那请你说说：一条 `SELECT * FROM user WHERE age = 20`，如果 age 上有二级索引，这条查询在 InnoDB 里是怎么执行的？什么情况下会“回表”，什么情况下不会？",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 641.1,
+          "latency_ms": 2712.6,
+          "usage": {
+            "input_tokens": 672,
+            "output_tokens": 500,
+            "cache_read": 256
+          },
+          "answer_usage": {
+            "input_tokens": 230,
+            "output_tokens": 492,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 442,
+            "output_tokens": 8,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "B+ 树层高比较低，非叶子节点存索引键和指针，叶子节点存数据，范围查询顺着叶子链表找",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_03",
+      "tags": [
+        "rag",
+        "multi_turn"
+      ],
+      "conversation_id": "d7c222cc-9f92-486d-a5a2-a70618d1dccf",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好的，我们开始模拟面试。我会一次问一个问题，你回答后我再点评或追问。\n\n**第一题：**\n\n请用两三分钟介绍一下 RAG 的基本流程，从用户提问到最终返回答案，中间经过哪些环节？每个环节你认为最容易出问题的地方是什么？",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 954.7,
+          "latency_ms": 1459.3,
+          "usage": {
+            "input_tokens": 458,
+            "output_tokens": 67,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 130,
+            "output_tokens": 58,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我要面 AI 应用开发实习，帮我模拟面试官提问 RAG 相关的问题",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "先点评你上一题的回答思路——你这次是直接问“该怎么答”，说明上一题还没真正作答。我先给你一个参考框架，然后继续追问。\n\n**关于“召回效果不好怎么调优”，一个合格的回答应该分层展开：**\n\n1. **先定位问题，别急着调参**——是召回不到（recall 低）还是召回了一堆不相关的（precision 低）？这两类问题的解法完全不同。可以先用一批标注好的 query-文档对做离线评测，看 hit rate / MRR。\n2. **切分（chunking）层**：chunk 太大导致语义被稀释、太小导致上下文断裂。可以试不同 chunk size + overlap，或按语义/标题结构切分。\n3. **检索层**：纯向量检索对关键词、专有名词、数字不敏感，可以加 BM25 做混合检索（hybrid search），再用 RRF 或 rerank 融合。\n4. **Query 层**：做 query 改写/扩展（同义改写、HyDE、多 query 生成），解决用户表述和文档表述不一致的问题。\n5. **重排层**：召回 top-50 后用 cross-encoder rerank 取 top-5，通常比直接调向量模型性价比高。\n6. **Embedding 模型**：换更适合中文/领域的模型，或做领域微调。\n7. **元数据过滤**：按时间、来源、权限先过滤再检索，减少噪声。\n\n**追问（请作答）：**\n\n你提到可以用混合检索 + rerank。假设你的系统现在召回 top-10 里只有 3 条相关，加了 BM25 混合检索后变成了 5 条，但延迟从 200ms 涨到了 600ms。作为实习生，你会怎么判断这个改动值不值得上线？",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 1050.7,
+          "latency_ms": 2935.0,
+          "usage": {
+            "input_tokens": 630,
+            "output_tokens": 393,
+            "cache_read": 256
+          },
+          "answer_usage": {
+            "input_tokens": 213,
+            "output_tokens": 385,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 417,
+            "output_tokens": 8,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "如果面试官接着问：召回的效果不好怎么调优，我该怎么答？请点评并追问",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_04",
+      "tags": [
+        "question"
+      ],
+      "conversation_id": "da4a3a67-b09c-4edc-a507-d78f6bd4e961",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# 先说思路，再给话术\n\n## 标准回答思路（三层结构）\n\n**第一层：一句话点出本质区别**\n- 缓存穿透：**查的数据本身不存在**，请求绕过缓存直打数据库\n- 缓存雪崩：**大量缓存同时失效**，请求集体打到数据库\n\n**第二层：分别说成因 + 危害 + 解决方案**\n\n| | 缓存穿透 | 缓存雪崩 |\n|---|---|---|\n| 成因 | 查询不存在的 key，缓存永远不命中 | 大量 key 同一时间过期 / Redis 宕机 |\n| 危害 | 恶意攻击可打垮 DB | DB 瞬时压力暴增 |\n| 方案 | ① 缓存空值（短 TTL）② 布隆过滤器前置拦截 ③ 参数校验 | ① 过期时间加随机值打散 ② 多级缓存 ③ 熔断降级/限流 ④ Redis 高可用（哨兵/集群） |\n\n**第三层：补一句区分易混概念**\n- 顺带提一下**缓存击穿**（单个热点 key 过期，高并发打 DB），说明你概念清晰，这是加分项。\n\n## 面试话术（可直接背）\n\n> \"这两个问题本质不同。**缓存穿透**是查一个**根本不存在**的数据，缓存永远不命中，请求直接打到数据库，常见于恶意攻击；解决上我会用布隆过滤器做前置拦截，或者把空结果也缓存起来并设短过期时间。\n>\n> **缓存雪崩**是**大量缓存同时失效**，比如大批 key 同一时刻过期，或者 Redis 整体宕机，导致请求瞬间全压到数据库；解决上我会给过期时间加随机值打散、做多级缓存、配合限流熔断降级，同时保证 Redis 本身的高可用。\n>\n> 另外还有个容易混的**缓存击穿**，指的是单个热点 key 过期瞬间被高并发打到数据库，一般用互斥锁或逻辑过期来解决。\"\n\n---\n\n**追问准备**：面试官很可能接着问\"布隆过滤器有误判怎么办\"或\"空值缓存会不会占内存\"，你可以先想一下。\n\n现在轮到你——**如果面试官追问\"布隆过滤器存在误判，你怎么处理？\"你会怎么答？**",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 973.5,
+          "latency_ms": 3317.2,
+          "usage": {
+            "input_tokens": 476,
+            "output_tokens": 495,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 136,
+            "output_tokens": 487,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 340,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "面试官刚才问我：Redis 缓存穿透和缓存雪崩有什么区别？请给出标准回答思路和面试话术",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_05",
+      "tags": [
+        "network"
+      ],
+      "conversation_id": "a075c3d8-c1ae-4ea4-88c9-3a5fc482ad78",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好，第一题：\n\n**请简述 TCP 三次握手的过程，并说明为什么需要三次握手而不是两次。**",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 820.8,
+          "latency_ms": 1175.6,
+          "usage": {
+            "input_tokens": 473,
+            "output_tokens": 32,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 135,
+            "output_tokens": 24,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 338,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "出几道后端实习面试常考的计算机网络八股题，先出一道，等我答完再出下一道",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_06",
+      "tags": [
+        "behavioral",
+        "multi_turn"
+      ],
+      "conversation_id": "dd342ec1-1bc6-4fd1-9901-f27a1668a28c",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好的，我们开始行为面模拟。岗位是软件开发实习，我会一次问一个问题，你回答后我再点评或追问，最后给总评。\n\n**第 1 题：**\n\n请讲一个你在团队项目（课程项目、竞赛或实习都行）中，和队友在技术方案上产生分歧的经历。当时你是怎么处理的？最后结果如何？\n\n（回答时尽量说清楚：背景是什么、分歧点在哪、你做了什么、结果和你的反思。控制在 2 分钟左右。）",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 973.3,
+          "latency_ms": 1653.1,
+          "usage": {
+            "input_tokens": 440,
+            "output_tokens": 112,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 124,
+            "output_tokens": 103,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 316,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我做一轮模拟面试的行为面，岗位是软件开发实习",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "谢谢，先点评一下你这句回答：\n\n**问题在哪：**\n1. **只给了结论，没有过程**——\"队友不干活→我通宵写完\"，中间缺了关键动作：你有没有沟通？有没有找助教/老师？有没有重新分工？面试官想听的是你**怎么应对**，不是你怎么扛。\n2. **\"熬两个通宵\"是负面信号**——听起来像不会管理风险和进度，而不是能力强。实习生岗位尤其怕这个。\n3. **没有结果和反思**——项目最后怎么样？你从中学到什么？下次会怎么做？\n4. **\"最挫败\"这个定性偏消极**——行为面里讲挫败可以，但落点要放在\"我因此改变了什么\"。\n\n**改写示例（供参考结构）：**\n\n> \"大二一门课的大作业，四人组里有两名队友中期基本失联。我先在群里明确了一次分工和 deadline，没回应后我私聊确认他们是不是遇到困难，发现一人是时间冲突。于是我做了两件事：一是把任务拆成不依赖他们的模块先推进，二是找助教说明情况、申请调整分工记录。最后项目按时交付，我也在复盘时意识到——**进度风险要早暴露，而不是自己兜底**。之后我做项目都会在第一周就约定好 check-in 节奏。\"\n\n**第 2 题（追问）：**\n\n回到你刚才那个经历——你当时**有没有在通宵之前尝试过沟通或求助**？如果有，具体是怎么说的、对方怎么回应？如果没有，为什么没有？",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 836.9,
+          "latency_ms": 2917.2,
+          "usage": {
+            "input_tokens": 711,
+            "output_tokens": 334,
+            "cache_read": 256
+          },
+          "answer_usage": {
+            "input_tokens": 253,
+            "output_tokens": 325,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 458,
+            "output_tokens": 9,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "我最挫败的一次经历是大作业组队队友不干活，最后我熬了两个通宵把代码写完",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_07",
+      "tags": [
+        "coding"
+      ],
+      "conversation_id": "fcb3c140-f362-4d89-8362-43be0f920771",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好，我们开始算法面试模拟。\n\n**题目：**\n\n给定一个整数数组 `nums` 和一个整数 `k`，请找出数组中和为 `k` 的**连续子数组**的个数。\n\n示例：\n```\nnums = [1, 1, 1], k = 2\n输出：2\n解释：和为 2 的连续子数组有两个：[1,1]（前两个）和 [1,1]（后两个）\n```\n\n请先说说你的思路：你会用什么方法？时间复杂度是多少？不用写代码，讲清楚思路就行。",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 1014.5,
+          "latency_ms": 1686.2,
+          "usage": {
+            "input_tokens": 452,
+            "output_tokens": 129,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 128,
+            "output_tokens": 120,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 324,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "来一道算法面试模拟题，不要直接给答案，先等我写思路",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_08",
+      "tags": [
+        "deep_dive"
+      ],
+      "conversation_id": "e2600c63-d5ef-4fc9-8f98-de1cd2e8fd68",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好，那我们接着刚才那个问题往下挖。\n\n**面试官：** 你说压测出来是 800 QPS，那我想确认一下——你这个 800 是单机还是集群？压测的时候，请求里有没有包含数据库读写？如果包含，数据库那边的瓶颈你是怎么排除的？\n\n（先回答这个，我再根据你的回答继续追问。）",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 767.2,
+          "latency_ms": 1406.3,
+          "usage": {
+            "input_tokens": 494,
+            "output_tokens": 83,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 142,
+            "output_tokens": 74,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 352,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "刚才模拟面试被问住了：你项目的 QPS 是多少、怎么压测出来的？请模拟面试官继续深挖并告诉我回答要点",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_09",
+      "tags": [
+        "frontend",
+        "multi_turn"
+      ],
+      "conversation_id": "b3828bce-321d-4bd1-9b03-5cfbcd0c18ad",
+      "turns": [
+        {
+          "ok": true,
+          "text": "好的，我们开始模拟前端实习面试，主题是 React。我会一次问一个问题，你回答后我再点评或追问。\n\n**第 1 题：**\n\n请解释一下 React 中 `useState` 和 `useEffect` 的作用，并说明 `useEffect` 的依赖数组（dependency array）不同写法分别代表什么行为。",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 858.7,
+          "latency_ms": 1317.6,
+          "usage": {
+            "input_tokens": 443,
+            "output_tokens": 82,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 125,
+            "output_tokens": 74,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 318,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "模拟前端实习面试，问我 React 相关的问题，一次一个",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "你答到了 `useEffect` 的一个真实坑点（闭包旧值 + 函数式更新），但没回答完整。我追问一下，把这块补上：\n\n**追问：**\n\n1. 你还没说 `useState` 的作用，以及 `useEffect` 依赖数组的**三种写法**分别是什么行为（不写、写 `[]`、写 `[a, b]`）。\n2. 你说\"漏写 state 导致闭包拿到旧值\"——请具体说明：为什么漏写依赖会拿到旧值？以及\"函数式更新\"解决的是**哪个**问题（是 `useEffect` 里的读取问题，还是 `setState` 的更新问题）？这两者其实不是一回事，请区分清楚。",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 1148.5,
+          "latency_ms": 1978.4,
+          "usage": {
+            "input_tokens": 652,
+            "output_tokens": 171,
+            "cache_read": 256
+          },
+          "answer_usage": {
+            "input_tokens": 224,
+            "output_tokens": 162,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 428,
+            "output_tokens": 9,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "useEffect 依赖数组漏写 state 会导致闭包拿到旧值，可以用函数式更新解决",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mi_10",
+      "tags": [
+        "hr"
+      ],
+      "conversation_id": "d469d2e1-b67e-4c6b-b706-2a38c416964e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "**面试官问：**「你最大的缺点是什么？」\n\n（先别急着看示范，你可以先自己答一遍，我再点评。）\n\n---\n\n**合格回答示范：**\n\n「我比较明显的一个问题是，做项目时容易在细节上花过多时间。比如上学期做课程项目，我为了把接口的错误处理写得更完善，多花了两天，导致联调时间被压缩，最后赶得比较紧。\n\n后来我调整了做法：开始前先和队友对齐每个模块的时间盒，把『必须做完』和『可以优化』分开列，细节优化统一放到联调之后再做。上个项目里这个习惯基本没再出问题，整体进度也按计划走完了。\n\n我还在继续练这个，现在会主动在每天站会上同步自己的进度，让偏差早点暴露出来。」\n\n---\n\n**这个回答合格在哪：**\n1. 缺点真实、具体，且不致命（不是「我太追求完美」这种假缺点，也不是「我脾气差」这种硬伤）\n2. 有具体事例支撑，不是空说\n3. 重点在**改进动作 + 改进后的结果**，体现自我觉察和执行力\n4. 结尾表明仍在持续改进，态度积极\n\n**常见踩坑：** 说「我没有缺点」、把优点包装成缺点（「我太拼了」）、说与岗位核心能力直接冲突的缺点（应聘后端却说「我不喜欢写代码」）。\n\n---\n\n现在轮到你：**你最大的缺点是什么？** 用你自己的真实情况答一遍，我来点评。",
+          "intent": "mock_interview",
+          "intents": [
+            "mock_interview"
+          ],
+          "tools": [],
+          "ttft_ms": 726.6,
+          "latency_ms": 2665.4,
+          "usage": {
+            "input_tokens": 464,
+            "output_tokens": 332,
+            "cache_read": 128
+          },
+          "answer_usage": {
+            "input_tokens": 132,
+            "output_tokens": 323,
+            "cache_read": 0
+          },
+          "classify_usage": {
+            "input_tokens": 332,
+            "output_tokens": 9,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "请模拟 HR 问我「你最大的缺点是什么」这个面试问题，并示范一个合格回答",
+          "expected_intent": "mock_interview",
+          "expected_tool": false,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_01",
+      "tags": [
+        "python",
+        "retrieval"
+      ],
+      "conversation_id": "1fac5c24-fa91-4b0d-8c2a-2896ed21dc2e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我来检索一下岗位库里与后端开发实习相关的岗位。\n\n# 岗位匹配结果\n\n我检索了岗位库，与你技能栈（Python / FastAPI / PostgreSQL）最相关的是以下两个岗位，另外还有一个方向相关但技术栈不同的岗位。\n\n---\n\n## 一、Python 后端开发实习生（云杉科技，北京/远程，250-350 元/天）—— 最匹配 ⭐⭐⭐⭐⭐\n\n**岗位要求提炼：**\n- 用 FastAPI 构建 RESTful API，参与业务后端服务设计与开发\n- PostgreSQL / Redis 数据建模与查询优化，写异步任务\n- 接口联调、单元测试、CI/CD 流水线维护\n- Docker Compose 管理本地与测试环境\n- 要求：计算机相关专业本科在读（2027 届优先）；熟悉 Python 异步编程（asyncio），了解任一 ORM（如 SQLAlchemy）；掌握 HTTP 协议与 REST 设计规范，了解 JWT 与权限控制；熟悉 Git、Linux 基础命令，有 Docker 使用经验\n- 加分项：高并发或缓存设计经验；公开技术博客或开源项目\n\n**匹配点：**\n- FastAPI ✅ 直接命中岗位核心技术栈，这是你最大的优势\n- PostgreSQL ✅ 岗位明确要求数据建模与查询优化，你的数据库基础可以直接对上\n- Python ✅ 基础语言匹配\n\n**差距（需要补的）：**\n1. **异步编程（asyncio）**：岗位强调异步，如果你只是\"会用 FastAPI\"但没写过 `async/await`、没理解事件循环，面试会被追问。建议写一个带异步数据库查询 + 异步任务的小项目。\n2. **ORM**：岗位要求了解 SQLAlchemy 等 ORM。如果你一直手写 SQL，需要补上 SQLAlchemy（含异步版本）的建模与查询。\n3. **Redis**：岗位职责里出现 Redis，你的技能栈里没有。缓存是后端实习高频考点，建议至少掌握基础数据结构 + 缓存穿透/雪崩概念。\n4. **Docker / Linux / Git**：岗位明确要求，确认你能用 Docker Compose 起一个 FastAPI + PostgreSQL 环境。\n5. **JWT 与权限控制**：REST API 的认证鉴权是必问项，建议在项目里实现一套登录 + JWT 鉴权。\n6. **单元测试 + CI/CD**：很多同学忽略，但岗位职责里写了，建议给项目加 pytest 和一条 GitHub Actions 流水线。\n\n**可执行建议：**\n- 用 FastAPI + PostgreSQL + Redis + Docker Compose 做一个完整小项目（如短链服务或任务管理 API），包含 JWT 登录、异步接口、pytest 测试、GitHub Actions，这一个项目就能覆盖上面 6 个差距点。\n- 简历上把\"学过 FastAPI\"改写成\"用 FastAPI 实现 XX 接口，QPS 从 X 优化到 Y\"这类可量化描述。\n\n---\n\n## 二、AI 应用开发实习生（全栈方向）—— 部分匹配 ⭐⭐⭐\n\n**岗位要求提炼：**\n- 熟悉 Python / FastAPI，了解异步与 Pydantic 数据校验\n- 使用过 LangChain 或 LangGraph，理解 ReAct 与工具调用\n- 了解向量数据库、混合检索、RRF 与 rerank\n- 能写简单 HTML/JS 页面，熟悉 PostgreSQL 与 Git\n\n**匹配点：** Python + FastAPI + PostgreSQL + Git 都对得上，Pydantic 是 FastAPI 自带生态，你大概率接触过。\n\n**差距：** 这个岗位的核心是 **LLM 应用层**——LangChain/LangGraph、向量数据库、检索排序（RRF/rerank）你目前都没有，前端 HTML/JS 也需要补。如果对 AI 应用方向有兴趣，可以作为备选，但需要额外投入 2-4 周学习 RAG 相关技术栈。\n\n---\n\n## 三、Java 后端开发实习生 —— 不匹配 ⭐\n\n技术栈是 Spring Boot / MySQL / RocketMQ，与你的 Python 栈不重合，除非你愿意转 Java，否则不建议投。\n\n---\n\n## 总结与下一步\n\n| 岗位 | 匹配度 | 建议 |\n|---|---|---|\n| Python 后端开发实习生 | 高 | **优先投递**，补齐 asyncio / ORM / Redis / Docker / JWT / 测试 |\n| AI 应用开发实习生 | 中 | 备选，需补 LLM 应用栈 |\n| Java 后端开发实习生 | 低 | 不建议 |\n\n**最优先动作**：把上面提到的\"FastAPI + PostgreSQL + Redis + Docker Compose + JWT + pytest\"项目做出来，这是你从\"学过\"到\"能投\"的关键一步。\n\n需要我帮你针对第一个岗位做一次模拟面试，或者帮你诊断简历里怎么描述这个项目吗？",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 824.0,
+          "latency_ms": 8494.5,
+          "usage": {
+            "input_tokens": 2261,
+            "output_tokens": 1164,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1924,
+            "output_tokens": 1156,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 337,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我学过 Python、FastAPI 和 PostgreSQL，想找后端开发实习，岗位库里有哪些适合我的岗位？",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_02",
+      "tags": [
+        "agent",
+        "retrieval"
+      ],
+      "conversation_id": "0944fc30-0cee-449c-b30e-2a69ab4b55a2",
+      "turns": [
+        {
+          "ok": true,
+          "text": "有，岗位库里有 3 个高度相关的实习岗位，都明确提到 LangGraph。我按匹配度帮你梳理一下：\n\n## 一、大模型应用开发实习生（Agent 方向）\n**方向**：Agent 与 RAG 并重，是三个岗位里最贴合你需求的一个。\n**核心要求**：\n- 用 LangChain 或 LangGraph 搭建多步智能体，接入工具调用和多轮会话\n- 检索链路优化：文档解析、切块、混合检索（稠密与稀疏）、重排\n- 参与评测集建设与 badcase 分析\n- 基础要求：Python、FastAPI、异步编程；了解 Function Calling 与 ReAct；熟悉 Milvus、pgvector 等向量库，理解 RRF 融合与 rerank\n- 加分项：MCP 协议、SSE 流式输出、Docker 部署\n\n## 二、AI 应用工程师实习生（RAG 方向）\n**方向**：偏 RAG 系统开发，LangGraph 属于“优先项”，并非硬性要求。\n**核心要求**：\n- 企业知识库 RAG 开发：PDF、Word 解析、结构化切分、向量入库\n- 搭建检索评测流程，输出召回率、命中率，优化查询改写与重排\n- FastAPI 后端接口、会话管理、SSE 流式输出、MCP 工具集成\n- 硬性条件：本科及以上在校生，每周到岗 4 天以上，可实习 3 个月以上；熟悉 Python 和 FastAPI 或 Flask；熟悉至少一种向量库；熟悉 PostgreSQL 与 SQLAlchemy ORM\n- 地点：深圳或远程，薪资 250-350 元/天，可转正\n\n## 三、AI 应用开发实习生（全栈方向）\n**方向**：Agent 编排与前端全栈，LangGraph 是明确要求。\n**核心要求**：\n- LangGraph 多 Agent 编排、Function Calling、MCP 工具接入\n- SSE 流式对话、简历 PDF 解析、岗位匹配前端页面\n- Docker Compose 部署、评测集建设\n- 要求：Python 与 FastAPI、异步、Pydantic；用过 LangChain 或 LangGraph，理解 ReAct 与工具调用；了解向量库、混合检索、RRF、rerank；能写简单 HTML 与 JS，熟悉 PostgreSQL 与 Git\n\n## 匹配点与差距（需要你补充信息才能精确判断）\n你目前只说了“会 LangGraph”，所以下面先给出通用判断：\n\n**共同的高频要求**（三个岗位都要求，建议优先补齐）：\n1. **Python 与 FastAPI 异步开发**：这是三个岗位共同的基础要求，也是面试时最常被追问的部分。\n2. **向量检索与混合检索**：Milvus、pgvector、FAISS 至少熟悉一种，并理解 RRF 融合与 rerank 的概念。\n3. **评测意识**：能说清召回率、命中率怎么算，做过 badcase 分析。这一点很多候选人会忽略，但三个岗位都写了。\n\n**差异化差距**：\n- 全栈方向额外要求前端（HTML 与 JS）和 Docker Compose；如果你没有前端经验，这个岗位的匹配度会下降。\n- RAG 方向额外要求 PostgreSQL 与 SQLAlchemy ORM，并且对到岗时间有硬性要求（每周 4 天、持续 3 个月）。\n- Agent 方向对 MCP、SSE、Docker 是加分项，并非硬性要求，门槛相对最友好。\n\n## 可执行建议\n1. **优先投 Agent 方向**：它和你的 LangGraph 技能最对口，硬性门槛也最低。\n2. **把 LangGraph 项目讲成“可验证的成果”**：准备一个多步 Agent 项目，能说清节点怎么划分、工具怎么接入、多轮会话状态怎么管理、失败案例怎么排查。只写“会用 LangGraph”在简历上说服力不够。\n3. **补一个 RAG 小项目**：哪怕是最小可用版本，也要包含文档切块、向量入库、混合检索与重排、评测指标输出。这样三个岗位都能投。\n4. **确认到岗条件**：RAG 方向明确要求每周 4 天、持续 3 个月，投递前先确认自己的课表能否满足。\n\n如果你把简历里的项目经历发给我，我可以逐条对照这三个岗位，指出具体哪几条能对上、哪几条是明显缺口。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 4326.8,
+          "latency_ms": 7973.2,
+          "usage": {
+            "input_tokens": 2547,
+            "output_tokens": 1098,
+            "cache_read": 1920
+          },
+          "answer_usage": {
+            "input_tokens": 2213,
+            "output_tokens": 1090,
+            "cache_read": 1792
+          },
+          "classify_usage": {
+            "input_tokens": 334,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "岗位库里有没有做 AI Agent 或者 RAG 方向的实习岗位？要求会 LangGraph 的那种",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_03",
+      "tags": [
+        "compare",
+        "retrieval"
+      ],
+      "conversation_id": "3bdd9047-2ccd-432f-8c9e-f8787a634c29",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# Python 后端 vs Java 后端实习岗对比\n\n先说明：岗位库里目前各只有 **1 个** 对应岗位样本（Python 后端 1 个、Java 后端 1 个），所以下面的对比是「两个具体岗位」的对比，不是行业整体结论，参考时请注意样本量。\n\n## 一、基本信息\n\n| | Python 后端实习 | Java 后端实习 |\n|---|---|---|\n| 公司 | 云杉科技（实习/校招） | 恒远信息（暑期实习） |\n| 地点 | 北京 / 远程 | 上海 |\n| 薪资 | 250–350 元/天 | 300–400 元/天 |\n\n**薪资差异**：Java 岗整体高出约 50 元/天，区间上限也更高（400 vs 350）。但 Python 岗支持远程，实际到手性价比要结合你的城市成本看。\n\n## 二、技术栈要求对比\n\n**共同点（两边都要求）**\n- 计算机相关专业在读\n- Git、Linux 基础、Docker 使用经验\n- 数据库 + Redis 的存储与查询优化\n- 单元测试、接口联调\n\n**Python 岗侧重**\n- 框架：FastAPI 构建 RESTful API\n- 语言特性：asyncio 异步编程、异步任务\n- 数据层：PostgreSQL + Redis，ORM（如 SQLAlchemy）\n- 协议与安全：HTTP/REST 设计规范、JWT 与权限控制\n- 工程化：Docker Compose 管理本地/测试环境、CI/CD 流水线维护\n- 加分：高并发/缓存设计经验、技术博客或开源项目\n\n**Java 岗侧重**\n- 语言深度：Java 基础、集合、并发、JVM 内存模型\n- 框架：Spring Boot / Spring Cloud、MyBatis\n- 数据层：MySQL 索引优化、Redis 缓存穿透/雪崩处理\n- 中间件：RocketMQ 做异步解耦\n- 工程实践：代码评审、性能压测\n- 加分：微服务拆分、分布式锁经验；LeetCode 中等 200 题以上\n\n**核心差异一句话**：Python 岗更看「快速交付 + 异步/接口设计 + 工程化流水线」，偏全栈式小团队打法；Java 岗更看「语言与 JVM 底层 + 分布式中间件 + 算法题量」，偏大厂/中台式技术深度。\n\n## 三、匹配点与差距（按你的情况自查）\n\n- 如果你**有 FastAPI/asyncio 项目 + Docker Compose + 写过博客** → Python 岗匹配度高，直接冲。\n- 如果你**刷题多、懂 Spring 生态和 JVM、接触过 MQ/分布式** → Java 岗匹配度高。\n- 常见差距：\n  - 只会写同步代码、没碰过 async → Python 岗的硬门槛，需补一个异步接口项目。\n  - 只会 Spring Boot 增删改查、说不清索引和缓存穿透 → Java 岗会卡在二面。\n  - 两边都要求 Docker/Linux，若简历里没有部署痕迹，是共同短板。\n\n## 四、可执行建议\n\n1. **先定方向再补短板**：Python 岗补「asyncio + FastAPI + JWT 权限」一个完整小项目；Java 岗补「MySQL 索引优化 + Redis 缓存三兄弟 + 一道分布式锁手写」。\n2. **薪资别只看日薪**：Python 岗可远程，若你在非一线城市，实际净收益可能反超；Java 岗在上海，需算房租。\n3. **简历关键词对齐**：投 Python 岗时把「异步、REST、JWT、CI/CD」写进项目描述；投 Java 岗时把「JVM、Spring Cloud、RocketMQ、压测」写进去，别用同一份简历海投。\n4. **加分项挑一个做**：Python 岗写一篇技术博客成本最低；Java 岗刷题到 200 题中等是硬指标，时间不够就优先保证项目深度。\n\n需要的话，把你的简历发我，我可以逐条对照这两个岗位做匹配度打分和改写建议。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 4398.2,
+          "latency_ms": 8326.8,
+          "usage": {
+            "input_tokens": 2194,
+            "output_tokens": 1038,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1864,
+            "output_tokens": 1030,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 330,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我对比一下岗位库里 Python 后端和 Java 后端实习岗位的技术栈要求和薪资差异",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_04",
+      "tags": [
+        "react",
+        "retrieval"
+      ],
+      "conversation_id": "b0b99da0-8142-4ee3-9708-a0d893a32c33",
+      "turns": [
+        {
+          "ok": true,
+          "text": "## 检索结果概览\n\n深圳的前端实习岗位库里，和你方向最贴合的是**前端开发实习生（React 方向）**（日常实习，200–300 元/天）；另外还有一个**Vue 方向**的前端实习，以及一个偏全栈的 AI 应用开发实习（其中包含前端页面部分）。下面按匹配度展开。\n\n---\n\n## 一、React 方向前端实习（最匹配）\n\n**岗位要求（我提炼后的版本）：**\n- 技术栈：React + TypeScript + Vite，做管理后台和数据看板类页面\n- 基础：HTML / CSS / JavaScript 扎实，TypeScript 的类型系统要会用（不只是会写 `any`）\n- React：Hooks、状态管理、组件化拆分\n- 网络：Fetch / Axios 调接口，理解浏览器缓存、跨域怎么处理\n- 协作与工程化：Git 协作流程，用过 Vite、ESLint 这类工具\n- 职责里还提到：和后端联调，做 SSE / WebSocket 的实时消息展示；优化首屏加载和交互体验\n- 加分项：ECharts 或可视化大屏项目；了解 Node.js 或 Next.js\n\n**你的匹配点：**\n- React + TypeScript 正好是这个岗位的核心要求，方向完全对口\n- 如果简历里有组件化、Hooks 相关的项目，可以直接对上“组件复用”这条职责\n\n**可能的差距（需要你自己核对）：**\n1. **工程化经验**：Vite / ESLint / Git 分支协作是明确要求，很多同学只写过 `create-react-app` 或只在自己仓库里 commit，没经历过 PR review、分支合并。这是最容易被问穿的点。\n2. **网络层细节**：跨域、缓存策略、Axios 拦截器，属于“会用但说不清原理”的高频失分区。\n3. **实时通信**：SSE / WebSocket 在职责里出现，如果你没做过，面试时至少要知道两者区别和适用场景。\n4. **可视化**：加分项里的 ECharts / 大屏，如果你有相关项目，务必在简历里写出来，这是差异化优势。\n\n---\n\n## 二、Vue 方向前端实习（次匹配）\n\n要求是 Vue 3 Composition API、Pinia、Vue Router，加上 Flex / Grid 布局、性能优化、Git 分支协作、独立对接 REST API，加分项是 Vite 构建优化 / 微前端 / 开源组件贡献。\n\n**匹配点**：前端基础（HTML/CSS/JS、Git、REST API 对接、性能优化意识）是通用的，你的 TypeScript 也能迁移过去。\n\n**差距**：框架不匹配。如果你没有 Vue 项目，投这个岗位性价比不高；除非你愿意花一两周补一个 Vue 3 + Pinia 的小项目再投。\n\n---\n\n## 三、AI 应用开发实习（全栈方向，可作备选）\n\n职责里有“实现 SSE 流式对话、简历 PDF 解析与岗位匹配前端页面”，前端部分和你的技能有交集，但整体偏 LangGraph 多 Agent、Function Calling、Docker 部署，对后端和 AI 工程能力要求更高。除非你有相关经历，否则不建议作为主投方向。\n\n---\n\n## 可执行建议\n\n1. **主投 React 方向那个岗位**，投之前花半天做三件事：\n   - 在简历项目里明确写出技术栈关键词：`React 18 + TypeScript + Vite`，并注明你负责的组件拆分和状态管理方案\n   - 补一段“跨域 / 缓存 / Axios 封装”的描述，哪怕只是项目里做过，也要写清楚怎么解决的\n   - 如果项目里有图表，加上 ECharts；没有的话，给现有项目加一个数据看板页面，成本很低但直接命中加分项\n2. **准备两个必答题**：SSE 和 WebSocket 的区别与选型；首屏加载优化你做过哪些（懒加载、代码分割、图片优化等）。\n3. **Vue 岗位**：如果你两周内能补出一个 Vue 3 小项目，可以一起投；否则跳过。\n4. 如果你手上有具体 JD 文本，发给我，我可以逐条对照你的简历做更精确的匹配分析。\n\n需要我帮你按这个岗位要求做一轮模拟面试吗？",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 4141.5,
+          "latency_ms": 8271.3,
+          "usage": {
+            "input_tokens": 2226,
+            "output_tokens": 1058,
+            "cache_read": 1536
+          },
+          "answer_usage": {
+            "input_tokens": 1890,
+            "output_tokens": 1050,
+            "cache_read": 1408
+          },
+          "classify_usage": {
+            "input_tokens": 336,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我想投前端实习，会 React 和 TypeScript，帮我看看深圳有没有匹配的岗位，要求是什么",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_05",
+      "tags": [
+        "rank",
+        "retrieval"
+      ],
+      "conversation_id": "0842dadf-d50e-4e61-a1ed-4974af1ae79a",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我先检索岗位库，看看有哪些岗位与你的技能栈相关。\n\n# 岗位匹配结果（按匹配度从高到低）\n\n先说结论：你的三项技能（FastAPI、Docker、LLM 应用）组合起来，最匹配的是**「大模型应用开发实习生（Agent 方向）」**，其次是**「AI 应用工程师实习生（RAG 方向）」**，纯后端岗位排第三。下面是逐条分析。\n\n---\n\n## 🥇 第一梯队：大模型应用开发实习生（Agent 方向）\n**匹配度：高**\n\n**岗位在做什么**：参与 LLM 应用（Agent / RAG）的需求拆解与后端开发，用 LangChain / LangGraph 搭多步智能体、接工具调用和多轮会话，同时做检索链路优化（文档解析、切块、混合检索、重排），并参与评测集建设和 badcase 分析。\n\n**你的匹配点**：\n- 岗位明确要求「熟悉 Python，了解 FastAPI、异步编程」——这是你的强项，直接命中。\n- 岗位把「Docker 部署经验」列为**优先项**，你有，属于加分。\n- 你懂一点 LLM 应用开发，正好对上「LLM 应用后端开发」这条主线。\n\n**差距**：\n- 岗位要求用过 LangChain 或 LangGraph、理解 Function Calling / ReAct。你只说了「懂一点 LLM 应用」，需要确认是否真的动手搭过 Agent 链路。\n- 向量检索（Milvus / pgvector）、RRF 融合、rerank 这些概念是硬要求，不是加分项。\n- 加分项里有 MCP 协议、SSE 流式输出、PostgreSQL / SQLAlchemy，以及可展示的开源或线上作品。\n\n**建议**：这是你最该主攻的岗位。如果 LangChain 只是看过文档，**立刻做一个能跑的最小 Agent 项目**：FastAPI 起服务 + 一个工具调用 + SSE 流式返回 + Docker 打包，一周内能出 demo，面试时直接讲这个项目，比说「懂一点」强十倍。\n\n---\n\n## 🥈 第二梯队：AI 应用工程师实习生（RAG 方向）\n**匹配度：中高**\n\n**岗位在做什么**：企业知识库 RAG 系统的开发与调优，包括 PDF/Word 解析、结构化切分、向量入库；搭检索评测流程，输出召回率、命中率等指标，优化查询改写与重排；开发 FastAPI 后端接口，支持会话管理和 SSE 流式输出；把 AI 能力接入现有业务系统（MCP 工具集成）。\n\n**你的匹配点**：\n- 「开发 FastAPI 后端接口」是核心职责之一，你完全对口。\n- LLM 应用开发经验能对上 RAG 这条主线。\n\n**差距**：\n- 这个岗位的重心在**检索质量**：解析、切分、向量入库、评测指标（召回率/命中率）、查询改写、重排。这些偏 RAG 工程细节，比 Agent 岗更专。\n- 需要能讲清楚「怎么衡量检索效果」，也就是评测流程，这部分你目前大概率是空白。\n- MCP 工具集成也是明确职责。\n\n**建议**：如果你对 RAG 方向感兴趣，可以把它作为第二志愿。补的短板很具体：**做一个小型知识库问答 demo，自己造 20 条测试问题，算出召回率，写进简历**。这一条能同时覆盖这个岗位和 Agent 岗的评测要求。\n\n---\n\n## 🥉 第三梯队：Python 后端开发实习生\n**匹配度：中**\n\n**岗位在做什么**：用 FastAPI 构建 RESTful API，做 PostgreSQL / Redis 数据建模与查询优化、异步任务，参与接口联调、单元测试和 CI/CD，用 Docker Compose 管理本地与测试环境。\n\n**你的匹配点**：\n- FastAPI 是岗位的核心技术栈，Docker 使用经验是明确要求，两项都命中。\n- 这是你技能栈里「最稳」的一条路，不依赖 LLM 相关经验。\n\n**差距**：\n- 岗位要求熟悉 asyncio 异步编程、SQLAlchemy 或其他 ORM、HTTP 协议与 REST 设计规范、JWT 与权限控制。\n- PostgreSQL / Redis 的数据建模和查询优化是职责重点，需要你有实际写过表设计和慢查询优化的经历。\n- 单元测试和 CI/CD 流水线维护也是职责之一。\n\n**建议**：这个岗位可以作为**保底志愿**。它对你的 LLM 经验没有加成，但如果你后端基础扎实（ORM、异步、数据库），命中率不低。补强点：把简历里的项目补上「表结构设计 + 索引优化 + 单测覆盖率」这类细节。\n\n---\n\n## 第四梯队：DevOps / 运维开发实习生\n**匹配度：中低**\n\n**岗位在做什么**：Linux 系统管理、Shell 脚本与网络基础；Docker 容器与镜像分层原理；Kubernetes 核心对象（Pod / Deployment / Service）；基础的 Python 或 Go 脚本开发。\n\n**你的匹配点**：Docker 经验 + Python 脚本能力，能对上两条要求。\n\n**差距**：这个岗位的核心是 Linux 系统管理和 K8s，你完全没提；Docker 在这里要求理解镜像分层原理，比「会用」更深。\n\n**建议**：除非你对运维方向有兴趣，否则不建议投。你的 FastAPI 和 LLM 经验在这个岗位上几乎用不上，属于浪费。\n\n---\n\n## 第五梯队：Java 后端开发实习生\n**匹配度：低**\n\n**岗位在做什么**：Spring Boot / Spring Cloud 开发订单与用户系统，MySQL、Redis、RocketMQ 做存储与异步解耦，写单测、参与代码评审和性能压测。\n\n**你的匹配点**：只有「了解 Docker 与 Linux 部署流程」这一条沾边。\n\n**差距**：Java 基础、Spring 生态、MyBatis、JVM 内存模型、MySQL 索引优化、Redis 缓存穿透与雪崩——这些全是硬要求，你一项都没提。\n\n**建议**：**不建议投**。除非你另有 Java 项目经历，否则投入产出比太低。\n\n---\n\n## 另外提一句：大模型算法实习生（NLP / 微调方向）\n这个岗位偏**算法**：指令微调（SFT / LoRA）、偏好对齐、构建评测集、复现论文。它要的是训练和实验能力，不是工程能力。你的 FastAPI + Docker 在这里基本用不上，**不建议投**，除非你有微调模型的实操经历。\n\n---\n\n## 给你的行动清单\n\n1. **主攻 Agent 方向岗位**，第二志愿 RAG 方向，Python 后端保底。\n2. **补一个可展示的项目**：FastAPI + LangChain/LangGraph 工具调用 + SSE 流式输出 + Docker 打包，这是同时覆盖前两个岗位的最短路径。\n3. **补检索评测能力**：造测试集、算召回率/命中率，写进简历和项目描述。\n4. **确认你的 LLM 经验到底到哪一步**——是调过 API，还是搭过完整链路？这决定了你投第一梯队时的底气。\n\n如果你愿意，把你的简历发我，我可以逐条对照这几个岗位的 JD 做一次简历诊断，看看哪些经历该往前放、哪些表述需要改写。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 882.2,
+          "latency_ms": 11509.7,
+          "usage": {
+            "input_tokens": 3042,
+            "output_tokens": 1761,
+            "cache_read": 1152
+          },
+          "answer_usage": {
+            "input_tokens": 2682,
+            "output_tokens": 1753,
+            "cache_read": 1024
+          },
+          "classify_usage": {
+            "input_tokens": 360,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我有 FastAPI、Docker 经验，也懂一点 LLM 应用开发，帮我匹配一下现在库里的岗位，按匹配度从高到低排序",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_06",
+      "tags": [
+        "gap",
+        "retrieval"
+      ],
+      "conversation_id": "15843b4e-2945-402d-8d4e-d8ea261993c1",
+      "turns": [
+        {
+          "ok": true,
+          "text": "# 大模型算法实习岗要求 vs 你当前水平\n\n## 一、岗位要求（根据岗位库中的 JD 整理）\n\n**硬性门槛**\n- 学历：计算机、人工智能相关硕士，或非常优秀的本科在读\n- 基础：PyTorch 要能熟练使用，Transformer 结构和注意力机制要能讲清楚原理，而不只是知道概念\n- 工程：熟悉 Hugging Face 生态，有**模型训练或推理部署**的实际经验\n- 研究：能读英文论文，并能把论文里的实验复现出来\n\n**日常工作内容（决定面试会问什么）**\n- 参与指令微调（SFT、LoRA）、偏好对齐和评测流程\n- 构建领域评测集，分析 badcase，并迭代数据配比\n- 跟进 RAG、Agent、长上下文方向的论文，并复现实验\n\n**加分项**\n- ACL、NeurIPS、EMNLP 论文或竞赛获奖\n- vLLM、DeepSpeed、量化推理\n\n## 二、你的差距在哪\n\n你的“调 API + 写 Prompt”能力，在这类岗位里基本属于**零起点**，因为这类岗位的考核对象是模型内部，而不是模型外部。具体拆成四层：\n\n| 层级 | 岗位要求 | 你的现状 | 差距性质 |\n|---|---|---|---|\n| 原理 | 注意力机制、Transformer 结构 | 大概率只知道概念 | **必须补，面试必问** |\n| 训练 | SFT、LoRA、偏好对齐 | 完全没有 | **核心差距** |\n| 评测 | 构建评测集、分析 badcase、调整数据配比 | 写 Prompt 时可能凭感觉做过类似的事 | **可迁移，但要换说法** |\n| 工程 | HF 生态、vLLM、DeepSpeed | 只会调用 API | 需要动手做项目 |\n\n一句话总结：**你现在的技能栈对应的是“大模型应用开发、Agent 方向”的岗位，而不是“算法”岗。** 岗位库里另有一个 Agent 方向的应用开发实习岗，要求 Python、FastAPI、Function Calling、LangChain、向量检索、MCP、Docker，这些和你的起点更接近，可以作为保底或过渡。\n\n## 三、可执行建议\n\n**1. 先判断要不要转方向**\n如果你的目标是算法岗，就要接受 3–6 个月的补课期；如果只是想尽快拿到实习，Agent 或应用开发岗的成功率高得多，而且 Prompt 经验在那里是加分项，而不是减分项。\n\n**2. 补课优先级（按投入产出排序）**\n- **第 1 周**：手写一遍 Transformer 的 attention，并跑通一个最小 GPT；面试时能画出结构图，并讲清 QKV 和位置编码。\n- **第 2–3 周**：用 Hugging Face 的 `transformers` + `peft` 在一个开源小模型（如 Qwen 或 Llama 的 7B 级）上做一次 LoRA 微调，数据自选一个小领域。**这一步是简历上最关键的一行。**\n- **第 4 周**：搭一个评测集（100–300 条），对比微调前后的效果，写出 badcase 分析报告。这正好对应 JD 的第二条职责，也是你最容易讲出深度的部分。\n- **第 5 周起**：用 vLLM 部署一次，测吞吐和延迟；有余力再看 DeepSpeed 和量化。\n\n**3. 简历改写方向**\n把“调 API 写 Prompt”包装成有实验意识的项目，例如：\n> 针对 XX 场景构建 200 条评测集，对比 3 种 Prompt 策略与 LoRA 微调方案，badcase 率从 X% 降至 Y%，并定位到数据配比问题。\n\n**4. 面试准备**\n算法岗一定会问“为什么 LoRA 有效”“SFT 和 RLHF 的区别”“你的评测集怎么保证不泄漏”。这些都需要你亲手做过才答得实。\n\n---\n\n需要我帮你把某个具体项目按算法岗的口径重写一遍，或者针对 Agent 方向那个岗位做一次匹配分析吗？",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 4119.5,
+          "latency_ms": 8068.3,
+          "usage": {
+            "input_tokens": 2180,
+            "output_tokens": 1028,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1837,
+            "output_tokens": 1012,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 343,
+            "output_tokens": 16,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "岗位库里大模型算法岗的实习要求是什么？以我只会调 API 和写 Prompt 的水平，差距在哪里？",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_07",
+      "tags": [
+        "vue",
+        "location",
+        "retrieval"
+      ],
+      "conversation_id": "0393eaa9-320f-4b7e-af29-d259754b0493",
+      "turns": [
+        {
+          "ok": true,
+          "text": "## 检索结果：杭州 Vue 前端实习\n\n岗位库里目前**只检索到 1 个**明确位于杭州、且方向为 Vue 的前端实习岗：\n\n**前端开发实习生（Vue 方向）— 蓝湾数科（暑期实习）**\n- 地点：杭州\n- 日薪：**250–350 元/天**（按每月 22 个工作日估算，月薪约 5.5k–7.7k）\n- 技术栈：Vue 3 + TypeScript + Element Plus，Vite\n- 工作内容：开发企业 SaaS 页面；封装通用业务组件，并维护组件文档与单元测试；配合 UI 完成响应式适配与无障碍优化\n- 硬性要求：熟悉 Vue 3 Composition API、Pinia、Vue Router；掌握 Flex/Grid 布局，了解性能优化；熟悉 Git 分支协作与代码规范；能独立对接后端 REST API\n- 加分项：了解 Vite 构建优化或微前端；有开源组件贡献经历\n\n**关于日薪的参考区间**：库内其他前端实习岗（React 方向，深圳）为 200–300 元/天，后端实习岗为 250–350 元/天。因此，杭州 Vue 岗的 250–350 元/天处于库内实习岗的中上水平，属于正常区间。不过样本量很小，建议你再对照 BOSS 直聘、实习僧上杭州的实际在招岗位核实。\n\n## 匹配点与差距（对照这个岗位自查）\n\n**优先确认的匹配点**\n- 你是否真正用过 Vue 3 的 Composition API（`setup`、`ref`、`reactive`、`computed`、自定义 hook），而不只是看过文档\n- 你是否用过 Pinia 和 Vue Router，并能说明状态管理与路由守卫的实际用法\n- 你是否具备 TypeScript 基础（类型标注、接口定义、泛型的基本使用）\n- 你是否做过组件封装，尤其是“可复用 + 有文档”的组件，而不只是写页面\n- 你是否具备 Git 分支协作经验（feature 分支、PR、code review）\n\n**常见差距（学生最容易缺的）**\n1. **单元测试**：岗位明确要求维护单元测试，但多数学生简历里没有 Vitest / Jest 经历。这是最容易被追问的点。\n2. **无障碍优化**：语义化标签、`aria-*`、键盘可达性，几乎没人写。哪怕只做过一次，也值得写进简历。\n3. **性能优化**：岗位要求“了解前端性能优化”，你需要能说出具体手段（路由懒加载、图片懒加载、`v-memo`、打包体积分析），不能只说“了解”。\n4. **独立对接 REST API**：需要能讲清请求封装、错误处理、loading 状态、跨域处理。\n5. **加分项**：Vite 构建优化、微前端、开源组件贡献。有任意一项，竞争力会明显提升。\n\n## 可执行建议\n\n1. **补一个最小可验证的项目**：用 Vue 3 + TS + Element Plus 做一个带 3–5 个通用组件的后台页面，配 Vitest 写 5 个以上单测，用 Vite 做路由懒加载。这个项目能同时覆盖岗位的 4 条核心要求。\n2. **简历措辞对齐 JD 关键词**：把“做过 Vue 项目”改成“基于 Vue 3 Composition API + Pinia 实现 XX 模块，封装 N 个通用组件并补充单元测试，首屏加载从 X 降到 Y”。\n3. **准备 3 个必答题**：① 组件如何设计 props/emits 与插槽；② Pinia 与 Vuex 的差异及选型；③ 你做过的一次性能优化，量化前后数据。\n4. **扩大投递面**：库内杭州 Vue 岗只有 1 个，建议同时投杭州的 React 岗（技术栈可迁移）和中小厂前端岗，用 Vue 项目作为主叙事。\n\n需要的话，把你的简历发我，我按这个 JD 逐条做匹配诊断；或者我们直接开始一轮针对这个岗位的模拟面试。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 4614.9,
+          "latency_ms": 8771.1,
+          "usage": {
+            "input_tokens": 2119,
+            "output_tokens": 1073,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1800,
+            "output_tokens": 1065,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 319,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "杭州有哪些前端 Vue 方向的实习岗位？日薪大概多少？",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_08",
+      "tags": [
+        "multi_turn",
+        "followup"
+      ],
+      "conversation_id": "df4d6310-d71c-4fe1-8a9e-1f322011444f",
+      "turns": [
+        {
+          "ok": true,
+          "text": "检索到 3 个相关岗位，其中 1 个高度匹配，另外 2 个可作为备选或转岗参考。\n\n## 一、最匹配：Python 后端开发实习生（云杉科技，北京/远程，250–350 元/天）\n\n**岗位实际要求（我提炼后的版本）：**\n- 学历：计算机相关专业本科及以上在读，2027 届优先\n- 语言与框架：Python 异步编程（asyncio）是明确要求；框架侧用 FastAPI 构建 RESTful API；ORM 要求熟悉 SQLAlchemy 或同类方案\n- 协议与安全：理解 HTTP 协议、REST 设计规范，了解 JWT 与权限控制\n- 数据层：PostgreSQL / Redis 的数据建模与查询优化，需要写异步任务\n- 工程化：Git、Linux 基础命令、Docker（含 Docker Compose 管理本地与测试环境）、单元测试、CI/CD 流水线维护\n- 加分项：高并发或缓存设计经验；公开技术博客或开源项目\n\n**匹配点（如果你具备以下任意几条，就值得投）：**\n- 有 FastAPI 或 Flask 写过的接口项目，能讲清路由、鉴权、异常处理\n- 用过 SQLAlchemy 或 Django ORM，写过关联查询和索引\n- 用过 Redis 做缓存或任务队列\n- 有 Git 协作经历（分支、PR、code review）\n\n**差距与风险点（这个岗位的筛选门槛集中在这几处）：**\n1. **asyncio 是硬性要求**。只写过同步 Flask 项目的同学，这是最大扣分项。建议补一个用 `async def` + `await` 的接口，理解事件循环、`asyncio.gather`、以及为什么同步阻塞调用会卡住整个 loop。\n2. **PostgreSQL 而非 MySQL**。如果你只练过 MySQL，要能说出 PG 的差异点（如 JSONB、序列、`EXPLAIN ANALYZE` 看执行计划）。\n3. **CI/CD 与 Docker Compose**。很多学生只写过 Dockerfile，没写过 compose 编排多容器（app + db + redis）。这是低成本高回报的补齐项。\n4. **加分项里的“技术博客/开源”**。对实习岗来说这是很强的差异化信号，一篇讲清“我怎么用 Redis 给接口加缓存并压测”的文章，比多刷 50 道题更有用。\n\n**可执行建议（按优先级）：**\n- 本周内：把手上项目改成 FastAPI + async，加一个 JWT 登录接口，用 Docker Compose 起 app + PostgreSQL + Redis 三容器，写进简历\n- 补一份 `pytest` 单元测试 + GitHub Actions 跑测试的流水线，简历上写“配置 CI 自动跑单测”\n- 简历项目描述改成结果导向，例如：“基于 FastAPI 实现用户鉴权与订单接口，引入 Redis 缓存将列表查询 P95 从 180ms 降到 25ms；用 Docker Compose 一键拉起本地环境，pytest 覆盖核心接口，GitHub Actions 自动执行”\n\n## 二、备选：测试开发实习生\n\n要求 Python + pytest、HTTP 接口与 JSON 校验、Git/Linux 日志排查、Docker 基本使用。**匹配点**：Python 和接口知识可复用，门槛比后端低，适合作为保底投递。**差距**：需要补测试理论（用例设计、边界值）和 pytest 的 fixture、参数化用法。如果你后端项目还没成型，可以先投这个方向积累实习经历。\n\n## 三、参考：Java 后端开发实习生\n\n要求 Java 集合/并发/JVM、Spring 生态与 MyBatis、MySQL 索引优化、Redis 缓存穿透与雪崩、Docker 与 Linux 部署，加分项是微服务/分布式锁和 LeetCode 200+。**匹配点**：后端通用能力（HTTP、数据库、缓存、Docker）是共通的。**差距**：语言栈完全不同，短期转 Java 成本高，除非你本来就有 Java 基础，否则不建议作为主攻方向。\n\n---\n\n**下一步**：如果你愿意，把你的简历（或项目经历）发我，我按上面这个 Python 后端岗的要求逐条做匹配度打分，并指出简历里哪几句该改写成什么样。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 3895.8,
+          "latency_ms": 8276.8,
+          "usage": {
+            "input_tokens": 2249,
+            "output_tokens": 1066,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1929,
+            "output_tokens": 1058,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 320,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我想找 Python 后端实习，帮我检索一下库里匹配的岗位",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "刚才检索到的北京岗位只有 1 个：**Python 后端开发实习生（云杉科技，北京/远程，250–350 元/天）**。另一个 Java 后端岗没有标注地点，测试开发岗也没有标注地点，所以严格来说，北京只有这一个。\n\n## 该岗位的任职要求（逐条列出）\n\n**硬性要求：**\n1. 计算机相关专业本科及以上在读，2027 届优先\n2. 熟悉 Python 异步编程（asyncio），了解 SQLAlchemy 或同类 ORM\n3. 掌握 HTTP 协议、REST 设计规范，了解 JWT 与权限控制\n4. 熟悉 Git、Linux 基础命令，有 Docker 使用经验\n\n**岗位职责中隐含的能力要求（面试会问）：**\n- 用 FastAPI 构建 RESTful API\n- PostgreSQL / Redis 的数据建模与查询优化，编写异步任务\n- 接口联调、单元测试、CI/CD 流水线维护\n- 用 Docker Compose 管理本地与测试环境\n\n**加分项：**\n- 高并发或缓存设计经验\n- 公开技术博客或开源项目\n\n## 你目前还差什么\n\n我目前没有你的简历，所以只能按“典型学生项目”的常见情况，列出**最可能存在的差距**。你可以对照自查，把符合的划掉：\n\n| 要求 | 常见差距 | 自查 |\n|---|---|---|\n| asyncio 异步编程 | 只写过同步 Flask/Django，没写过 `async def` 接口，说不清事件循环 | ☐ |\n| FastAPI | 没用过，或只用过 Flask | ☐ |\n| SQLAlchemy | 只用过原生 SQL 或 Django ORM | ☐ |\n| PostgreSQL | 只练过 MySQL，不知道 PG 的差异 | ☐ |\n| Redis | 没用过，或只停留在“知道是缓存” | ☐ |\n| JWT / 权限控制 | 没做过登录鉴权 | ☐ |\n| Docker Compose | 只写过 Dockerfile，没编排过多容器 | ☐ |\n| 单元测试 | 没写过 pytest，或项目里没有测试 | ☐ |\n| CI/CD | 没配过 GitHub Actions 之类的流水线 | ☐ |\n| 技术博客/开源 | 完全没有 | ☐ |\n\n**优先级建议：**\n- **必须补（不补大概率被筛掉）**：asyncio + FastAPI、SQLAlchemy、Docker Compose、pytest\n- **强烈建议补（拉开差距）**：Redis 缓存、JWT 鉴权、GitHub Actions 流水线\n- **加分（有余力再做）**：一篇技术博客，讲清你如何给接口加缓存并做压测\n\n**一个最小可行方案**：把现有项目改造成 FastAPI + async，加 JWT 登录，用 Docker Compose 启动 app + PostgreSQL + Redis，写几个 pytest 用例，配一条 GitHub Actions。这一套做完，上面 10 项里能覆盖 8 项，简历上也有具体内容可写。\n\n---\n\n要不要把你的简历发我？我可以逐条对照这个岗位的任职要求，标出你已经满足的、缺失的，以及简历里哪几句需要改写。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [],
+          "ttft_ms": 1053.3,
+          "latency_ms": 3823.8,
+          "usage": {
+            "input_tokens": 2852,
+            "output_tokens": 702,
+            "cache_read": 2432
+          },
+          "answer_usage": {
+            "input_tokens": 2396,
+            "output_tokens": 695,
+            "cache_read": 2176
+          },
+          "classify_usage": {
+            "input_tokens": 456,
+            "output_tokens": 7,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "刚才结果里北京的岗位具体有哪些任职要求？我还差什么？",
+          "expected_intent": "job_match",
+          "expected_tool": null,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_09",
+      "tags": [
+        "multi_turn",
+        "refine"
+      ],
+      "conversation_id": "18ba8537-2608-4ebc-96ac-7578ab31edc0",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我会先检索岗位库中 AI 全栈和 Agent 应用方向的实习岗位。\n\n我检索到两个高度相关的实习岗位，下面按岗位分别说明要求，并给出匹配分析。\n\n---\n\n## 岗位一：AI 应用开发实习生（全栈方向）\n**新叶 AI（创业团队，可转正）｜上海或远程｜300–450 元/天**\n\n**岗位要求（我提炼后的版本）**\n- 参与一个面向高校学生的 AI 求职助手，从 0 到 1 做产品\n- 核心工作：多 Agent 编排（LangGraph）、Function Calling、MCP 工具接入\n- 前端：SSE 流式对话、简历 PDF 解析、岗位匹配页面\n- 工程：Docker Compose 部署，参与评测集建设\n- 技术栈要求：Python / FastAPI（异步 + Pydantic 校验）、LangChain 或 LangGraph（理解 ReAct 与工具调用）、向量数据库 + 混合检索 + RRF + rerank、基础 HTML/JS、PostgreSQL、Git\n- 加分：有上线作品或 GitHub 项目、熟悉 MCP 协议、LangSmith 链路追踪\n\n---\n\n## 岗位二：大模型应用开发实习生（Agent 方向）\n**示例科技（校招/实习，2027 届及以后）｜上海或杭州｜300–400 元/天**\n\n**岗位要求（我提炼后的版本）**\n- 参与 LLM 应用（Agent / RAG）的需求拆解、方案设计与后端开发\n- 用 LangChain / LangGraph 搭多步智能体，接工具调用与多轮会话\n- 检索链路优化：文档解析、切块、混合检索（稠密 + 稀疏）、重排\n- 评测集建设与 badcase 分析，持续迭代效果\n- 要求：计算机或软件工程本科及以上在读、Python + FastAPI + 异步、了解 Function Calling / ReAct、用过 LangChain 或 LangGraph、熟悉向量检索（Milvus / pgvector）、理解 RRF 与 rerank\n- 优先：MCP 协议、SSE 流式输出、Docker 部署\n- 加分：可展示的开源项目或线上作品、PostgreSQL、SQLAlchemy\n\n---\n\n## 两个岗位的共同点（也是你准备的重点）\n\n两个岗位的技术栈高度重合，核心能力集中在以下四类：\n\n1. **Python 后端**：FastAPI、异步编程、Pydantic 数据校验\n2. **Agent 编排**：LangChain / LangGraph、ReAct、Function Calling、多轮会话\n3. **RAG 检索链路**：向量库（Milvus / pgvector）、混合检索、RRF 融合、rerank\n4. **工程化**：SSE 流式输出、Docker 部署、评测集与 badcase 分析\n\n差异在于：岗位一更偏**全栈**，需要写前端页面、做 PDF 解析，并且是创业团队，可转正；岗位二更偏**后端 + 检索效果优化**，对 RAG 链路和评测迭代的要求更细，并且有届别限制（2027 届及以后）。\n\n---\n\n## 匹配点与差距\n\n由于你还没有提供简历，我只能先给出**自查清单**。你可以对照下面的清单，告诉我哪些已经具备、哪些还没有：\n\n**必须项（两个岗位都要求）**\n- [ ] 用 FastAPI 写过接口，并且理解 `async/await` 与 Pydantic 校验\n- [ ] 用 LangChain 或 LangGraph 做过一个能跑的多步 Agent（不只是调用一次 API）\n- [ ] 能讲清 ReAct 的循环逻辑，以及 Function Calling 的调用流程\n- [ ] 用过至少一个向量库（Milvus / pgvector / Chroma 都算）\n- [ ] 理解 RRF 融合和 rerank 分别解决什么问题\n\n**强加分项（决定能否进入面试）**\n- [ ] 有一个可访问的 GitHub 项目或线上 Demo\n- [ ] 做过 SSE 流式输出\n- [ ] 用 Docker Compose 部署过项目\n- [ ] 接触过 MCP 协议\n- [ ] 做过评测集或 badcase 分析（哪怕是小规模手工评测）\n\n**常见差距（学生最容易缺的）**\n- 只调用过 LLM API，没有做过 Agent 编排\n- 检索只做过“向量相似度 top-k”，没有混合检索和重排\n- 没有评测意识：说不清“怎么判断你的 RAG 变好了”\n- 没有可展示的作品，简历上只有课程项目\n\n---\n\n## 可执行建议\n\n1. **做一个能展示的项目**：建议直接做一个“简历解析 + 岗位匹配”的小应用。这个方向正好同时覆盖两个岗位的核心要求，包括 PDF 解析、向量检索、Agent 编排、SSE 流式前端和 Docker 部署。做完后放到 GitHub，并写清 README。\n2. **补齐检索链路**：在项目里加入混合检索（BM25 + 向量）和 rerank，并准备 20–30 条评测样本，记录改动前后的效果对比。这一点在面试中很能体现优势。\n3. **准备三个能讲清楚的点**：ReAct 循环、Function Calling 的调用流程、RRF 为什么比单路检索好。面试官大概率会追问。\n4. **注意届别**：岗位二明确要求 2027 届及以后，请确认你的毕业时间是否符合；岗位一没有届别限制，并且可以转正，如果你符合条件，可以优先投递。\n\n---\n\n**下一步**：请把你的简历发给我，或者直接告诉我上面自查清单里哪些已经具备、哪些还没有。我会逐条做匹配诊断，并给出改写后的简历句子。另外，如果你有目标 JD 原文，也可以贴给我，我会做更精确的匹配。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 654.6,
+          "latency_ms": 8730.2,
+          "usage": {
+            "input_tokens": 2147,
+            "output_tokens": 1389,
+            "cache_read": 896
+          },
+          "answer_usage": {
+            "input_tokens": 1829,
+            "output_tokens": 1381,
+            "cache_read": 768
+          },
+          "classify_usage": {
+            "input_tokens": 318,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我看看 AI 全栈或者 Agent 应用方向的实习岗位",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        },
+        {
+          "ok": true,
+          "text": "明白，你补充了 React 基础，并且明确想找偏全栈的岗位。我会重新检索一次，重点查找同时要求前端和后端的岗位。\n\n重新检索后，岗位库中与“偏全栈”最贴合的是下面这个岗位；另外还有一个纯前端岗位，可以作为备选。\n\n---\n\n## 首选：AI 应用开发实习生（全栈方向）\n**新叶 AI（创业团队，可转正）｜上海或远程｜300–450 元/天**\n\n**岗位要求（提炼）**\n- 从 0 到 1 参与面向高校学生的 AI 求职助手研发\n- 后端：用 LangGraph 做多 Agent 编排、Function Calling、MCP 工具接入\n- 前端：SSE 流式对话、简历 PDF 解析、岗位匹配页面\n- 工程：用 Docker Compose 部署，参与评测集建设\n- 技术栈：Python / FastAPI（异步 + Pydantic）、LangChain 或 LangGraph（ReAct、工具调用）、向量库 + 混合检索 + RRF + rerank、基础 HTML/JS、PostgreSQL、Git\n- 加分：上线作品或 GitHub 项目、MCP 协议、LangSmith 链路追踪\n\n**为什么这个岗位最适合你**\n- 这是岗位库中唯一一个**明确同时要求前端和后端**的 AI 应用岗位，正好符合你“偏全栈”的定位\n- 前端部分要求“能写简单 HTML/JS 页面”，你的 React 基础**超出要求**，属于加分项，不是门槛\n- 岗位职责里明确写了“岗位匹配前端页面”和“SSE 流式对话”，这两块你都能直接上手\n- 创业团队、可转正、支持远程，对实习生的容错度通常更高\n\n**你的匹配点**\n- React 基础 → 前端页面、SSE 流式展示这块可以直接承接，比只要求 HTML/JS 的岗位更有优势\n- 如果后端那套（FastAPI + LangGraph + 检索链路）你也有基础，那这个岗位基本就是为你准备的\n\n**你的差距（需要确认）**\n- 岗位的核心权重其实在**后端 Agent 编排 + 检索链路**，前端只是其中一环。React 是加分项，但不能替代 LangGraph、Function Calling、向量检索这些硬性要求\n- 需要确认：你有没有用 LangChain/LangGraph 做过能跑的多步 Agent？有没有用过向量库？\n- 加分项里的 MCP、LangSmith、Docker Compose 部署，如果你有其中任意一项，竞争力会明显提升\n\n---\n\n## 备选：前端开发实习生（React 方向）\n**岗位库中的另一个岗位｜React + TypeScript + Vite**\n\n**岗位要求（提炼）**\n- 用 React + TypeScript + Vite 开发管理后台与数据看板\n- 与后端联调接口，实现 SSE / WebSocket 实时消息展示\n- 优化首屏加载、组件复用与交互体验\n- 要求：HTML/CSS/JS、TypeScript 基础类型系统、React Hooks、状态管理、组件化、Fetch/Axios、浏览器缓存与跨域、Git 协作、Vite/ESLint 工程化\n- 加分：ECharts 或可视化大屏、Node.js 或 Next.js\n\n**匹配分析**\n- 这个岗位**偏纯前端**，与你要的“全栈”方向不完全一致，但它的 SSE/WebSocket 实时消息展示和 AI 全栈岗位的前端部分高度重合\n- 如果你 React 基础扎实、TypeScript 也用过，这个岗位的命中率会更高，可以作为**保底投递**\n- 差距：TypeScript 类型系统、状态管理、前端工程化（Vite/ESLint）这些是硬性要求，需要确认你是否具备；加分项里的 Node.js/Next.js 如果你有，会更有竞争力\n\n---\n\n## 建议的投递策略\n\n1. **主投 AI 应用开发（全栈方向）**：这是唯一真正符合你“偏全栈”定位的岗位。React 是你的差异化优势，但请务必把后端 Agent 编排和检索链路补上，否则会被认为“前端够、后端不够”。\n2. **保底投前端（React 方向）**：如果 TypeScript 和工程化经验具备，命中率更高，但要做好“进去后主要写前端”的心理准备。\n3. **项目建议**：做一个“简历解析 + 岗位匹配”的小应用，前端用 React 写流式对话界面，后端用 FastAPI + LangGraph + 向量检索，用 Docker Compose 部署。这一个项目能同时覆盖两个岗位的核心要求，也是你“全栈”定位最有力的证明。\n\n---\n\n**下一步**：请告诉我下面几项你的实际情况，我会做更精确的匹配诊断，并给出简历改写句：\n1. 后端：FastAPI、LangGraph、向量检索，分别到什么程度？\n2. 前端：TypeScript、状态管理、Vite/ESLint 用过吗？\n3. 有没有可展示的 GitHub 项目或线上 Demo？\n4. 你的毕业届别（备选岗位和部分岗位有届别限制）？",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 1305.2,
+          "latency_ms": 9081.2,
+          "usage": {
+            "input_tokens": 6538,
+            "output_tokens": 1245,
+            "cache_read": 5376
+          },
+          "answer_usage": {
+            "input_tokens": 6072,
+            "output_tokens": 1237,
+            "cache_read": 5120
+          },
+          "classify_usage": {
+            "input_tokens": 466,
+            "output_tokens": 8,
+            "cache_read": 256
+          },
+          "error": null,
+          "user": "我补充一下：我还会 React 基础，想找偏全栈的岗位，重新帮我筛一下",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_10",
+      "tags": [
+        "self_jd",
+        "boundary"
+      ],
+      "conversation_id": "c9f8ad52-8d0c-4662-b1c6-3f2bcd2d4d4e",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我先检索一下岗位库里类似的数据分析师实习岗位，作为参考。\n\n## 岗位要求提炼（结合岗位库参考）\n\n参考同类数据分析实习岗的常见写法，这类 JD 通常包含以下几层要求：\n\n**硬性要求**\n- 复杂 SQL：不只是 SELECT/JOIN，还包括窗口函数、多表关联、漏斗类计算\n- Python 数据处理：pandas 为主，能清洗、聚合、做转化漏斗分析\n- 可视化：Matplotlib / ECharts 或 BI 工具（Superset / Tableau）\n- 专业背景：统计、数学、计算机等相关专业在读\n\n**软性要求**\n- 能把分析结论用业务方能听懂的话讲出来（这条常被低估，面试很爱考）\n- 有指标口径意识，能维护文档、协助数据治理\n\n**加分项**\n- A/B 实验设计与假设检验\n- BI 工具使用经验\n\n## 匹配度分析\n\n**匹配点（你的优势）**\n- SQL 熟练 → 直接命中核心硬性要求。但要注意：JD 里说的\"熟练\"通常指窗口函数、多表关联、漏斗计算这类，建议你自查是否覆盖到，而不只是增删改查。\n- 专业背景大概率匹配（软件工程相关）。\n\n**差距**\n1. **A/B 测试**：JD 明确写了\"优先\"，属于加分项而非门槛。你完全没做过，这是最明显的短板，但**不是致命伤**——加分项缺失通常不会直接筛掉你，前提是硬性项过硬。\n2. **pandas 实战**：你只说了 SQL 熟练，没提 pandas。这是硬性要求，需要确认你的实际水平。\n3. **可视化 / BI 工具**：JD 未提，但同类岗位普遍要求，属于潜在差距。\n4. **业务表达能力**：无法从你的描述判断，需要你自己评估。\n\n**总体判断**：硬性要求里 SQL 已达标，pandas 待确认；A/B 测试是加分项缺失。整体属于**中等偏上匹配**，值得投，但需要补两件事。\n\n## 可执行建议\n\n**1. 立刻补 A/B 测试的最小知识包（1–2 天可完成）**\n不需要真做过项目，但面试必须能讲清楚：\n- 实验流程：假设 → 分流（随机化）→ 样本量估算 → 跑实验 → 显著性检验 → 结论\n- 核心概念：p 值、置信区间、第一类/第二类错误、辛普森悖论、AA 测试的作用\n- 常见坑：样本量不足、实验期太短、指标选择（北极星指标 vs 护栏指标）\n- 简历上可以写\"系统学习 A/B 实验设计与假设检验，完成 XX 案例复盘\"，**不要编造项目经历**\n\n**2. 用 pandas 复刻一个 SQL 分析项目**\n把你做过的 SQL 分析（比如漏斗、留存）用 pandas 重写一遍，顺便加上 Matplotlib 出图。这样一份项目同时覆盖 pandas + 可视化两个要求，简历上就是一条完整的证据。\n\n**3. 简历措辞建议**\n- SQL 那条要写具体：如\"熟练使用窗口函数、CTE 完成用户留存与转化漏斗分析\"，比\"熟练使用 SQL\"有说服力得多\n- 如果做过任何数据相关项目，把\"分析结论 → 业务建议\"这一层写出来，对应 JD 的软性要求\n\n**4. 面试准备重点**\n准备一个\"讲清楚一次分析\"的 STAR 案例，重点练怎么用非技术语言向业务方解释结论——这是这类岗位的高频考察点。\n\n需要的话，把你这版简历发我，我帮你逐条诊断改写。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 1166.5,
+          "latency_ms": 8428.1,
+          "usage": {
+            "input_tokens": 1977,
+            "output_tokens": 920,
+            "cache_read": 1152
+          },
+          "answer_usage": {
+            "input_tokens": 1603,
+            "output_tokens": 912,
+            "cache_read": 1024
+          },
+          "classify_usage": {
+            "input_tokens": 374,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我分析这段 JD 的匹配度：招聘数据分析师实习生，要求熟练使用 SQL、Python pandas，有 A/B 测试经验优先。我 SQL 熟练但没做过 A/B 测试",
+          "expected_intent": "job_match",
+          "expected_tool": null,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_11",
+      "tags": [
+        "junior",
+        "gap"
+      ],
+      "conversation_id": "a9c47ad0-c7c9-45e2-bbb2-2f7402f3b184",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我查了库里的前端实习岗位，主要看到两类：**React 方向**和 **Vue 方向**。下面按岗位要求逐项对照你的现状。\n\n## 岗位在要什么（我提炼后的版本）\n\n**React 方向实习**\n- 基础：HTML/CSS/JS 熟练，还要会 TypeScript 的基础类型\n- 框架：React Hooks、状态管理、组件化开发\n- 网络：Fetch/Axios、浏览器缓存、跨域处理\n- 工程化：Git 协作、Vite、ESLint\n- 加分：ECharts 可视化大屏、Node.js 或 Next.js\n\n**Vue 方向实习**\n- 框架：Vue 3 Composition API、Pinia、Vue Router\n- 样式与性能：Flex/Grid 布局、前端性能优化\n- 协作：Git 分支协作、代码规范\n- 接口：能独立对接后端 REST API\n- 职责里还提到 TypeScript、Element Plus、封装通用组件、响应式适配与无障碍\n\n## 你的匹配点\n\n- **HTML/CSS** 是硬门槛，你已经有了，这是最基础也最容易被筛掉的一项，你过了。\n- **JavaScript 基础** 有，但你自己说“一点”，说明深度可能不够——面试官会问闭包、原型、异步、事件循环这些，这块要补。\n- 岗位里反复出现的 **Flex/Grid 布局**，如果你 CSS 是认真写过的，大概率能覆盖，可以自己确认一下。\n\n## 差距（说实话，差距不小）\n\n1. **框架是硬伤。** 两个方向的岗位都明确要求 React 或 Vue，这是实习 JD 里的核心项，不是加分项。你现在一个都没有，简历大概率过不了初筛。\n2. **TypeScript 完全空白。** 两个方向都提到了 TS，Vue 那边还写了 Vue 3 + TS。\n3. **工程化零经验。** Git 协作、Vite、ESLint 是标配，很多同学以为不重要，但面试会问“你怎么和队友协作的”“代码怎么规范”。\n4. **接口对接没做过。** Fetch/Axios、跨域、REST API 对接，两个方向都要求，这块需要至少一个真实项目来证明。\n5. **状态管理、路由** 这些概念你目前应该还没接触。\n\n## 建议怎么补（按优先级）\n\n**第 1 步：先选一个方向，别两个都学。** 建议选 **Vue 3**——中文资料多、上手快、Element Plus 生态对实习生友好，短期内能做出能看的东西。如果你更想进大厂或做复杂交互，再考虑 React。\n\n**第 2 步：两周内做出一个能写进简历的项目。** 用 Vue 3 + Vite + TypeScript 做一个带列表、表单、路由跳转、调用公开 API 的小应用（比如天气查询、待办管理、GitHub 用户搜索）。这一个项目能同时覆盖：框架、TS、路由、接口对接、工程化。\n\n**第 3 步：补 Git。** 学会建仓库、分支、PR、commit 规范，把项目托管到 GitHub，提交记录本身就是证明。\n\n**第 4 步：JS 基础别放。** 每天刷几道手写题（防抖节流、深拷贝、Promise 相关），面试必考。\n\n**第 5 步：简历上别写“只会 HTML/CSS”。** 改成“熟悉 HTML/CSS/JavaScript，掌握 Vue 3 组件化开发，能独立对接 REST API”，前提是项目做出来了。\n\n## 一句话结论\n\n**差距中等偏大，但可补。** 你的基础是有的，缺的是“框架 + 工程化 + 一个真实项目”这三块。按上面的节奏，**4–6 周**能补到能投递的水平。现在直接投，初筛通过率会很低。\n\n需要的话，我可以帮你把那个练手项目的技术选型和功能清单列细一点，或者帮你改一版简历措辞。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 5168.2,
+          "latency_ms": 9025.5,
+          "usage": {
+            "input_tokens": 1996,
+            "output_tokens": 1000,
+            "cache_read": 1020
+          },
+          "answer_usage": {
+            "input_tokens": 1644,
+            "output_tokens": 992,
+            "cache_read": 892
+          },
+          "classify_usage": {
+            "input_tokens": 352,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "我只会 HTML、CSS 和一点 JavaScript，没用过 React 也没用过 Vue，帮我查一下库里前端实习的要求，看我差距大吗",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    },
+    {
+      "id": "jm_12",
+      "tags": [
+        "devops",
+        "qa"
+      ],
+      "conversation_id": "764243e8-9802-4477-b3b3-073228cba293",
+      "turns": [
+        {
+          "ok": true,
+          "text": "我先检索一下岗位库中自动化测试和 DevOps 方向的实习岗位。\n\n我检索到了两类岗位，下面按方向帮你拆解 Python 要求的实际高低。\n\n## 一、测试开发实习生（自动化测试方向）\n\n**岗位在做什么**：设计接口测试用例，用 pytest + requests 搭自动化回归套件；接入 CI 流水线，定位缺陷、输出测试报告；协助写压测脚本、分析性能瓶颈。\n\n**Python 要求：中等偏上，但范围很窄**\n- 明确要求\"掌握 Python 与 pytest\"，这是硬门槛，不是加分项。\n- 但不需要你会框架设计、异步、ORM 这些后端能力——考的是 pytest 的 fixture、参数化、断言、用例组织，加上 requests 发请求、JSON 断言。\n- 其余要求：HTTP 接口基础、Git、Linux 日志排查、Docker 基本使用。测试理论（等价类、边界值、用例设计）也会被问。\n\n**匹配点自查**：如果你写过 pytest 用例、用 requests 调过第三方 API、能在 Linux 上 grep 日志定位问题，基本就够投了。\n\n## 二、DevOps / 运维开发实习生（上海，250-350 元/天）\n\n**岗位在做什么**：维护 K8s 集群与 Helm Chart；写 Dockerfile 和 GitHub Actions / GitLab CI 流水线；搭 Prometheus + Grafana 监控告警，排查线上故障。\n\n**Python 要求：相对低，是\"之一\"而非\"必须\"**\n- 原文表述是\"具备基础的 Python **或 Go** 脚本开发能力\"——Python 只是可选项，且只要求\"基础脚本\"，不要求工程化能力。\n- 真正的硬门槛在别处：Linux 系统管理 + Shell 脚本 + 网络基础、Docker 容器与镜像分层原理、K8s 核心对象（Pod / Deployment / Service）。\n- 加分项：公有云（阿里云/腾讯云）实操经验、Terraform 或 Ansible。\n\n**匹配点自查**：这个岗位的难点不是 Python，而是 K8s 和 CI/CD 有没有真碰过。如果你只在本地跑过 Docker，K8s 完全没接触，差距会比较明显。\n\n## 三、两个方向的对比结论\n\n| | 测试开发 | DevOps |\n|---|---|---|\n| Python 权重 | 高（pytest 是核心工具） | 低（基础脚本即可，Go 可替代） |\n| 主要门槛 | pytest + 接口测试 + 用例设计 | Linux/Shell + Docker + K8s + CI |\n| 上手难度 | 较低，1-2 周可补齐 | 较高，K8s 需要真实环境练 |\n\n**给你的建议**：\n1. **如果你 Python 底子还行但运维经验少** → 优先投测试开发，把 pytest 的 fixture、参数化、conftest 分层、allure 报告这几块做扎实，再补一个\"给开源项目写接口自动化套件\"的项目放进简历。\n2. **如果你 Linux 玩得熟、折腾过 Docker/CI** → 可以冲 DevOps，但要在简历里明确写出你操作过的 K8s 对象和流水线工具，否则容易被判为\"只听过没用过\"。\n3. **两个都投的话**，简历里把 Python 部分写成\"pytest 自动化测试 + Shell/Python 运维脚本\"两条线，分别对应两个方向，别只写一条。\n\n需要我针对其中某一个岗位做更细的匹配度分析吗？把你的简历要点（项目、技能、实习经历）发我，我可以逐条对照岗位要求标出匹配点和差距。",
+          "intent": "job_match",
+          "intents": [
+            "job_match"
+          ],
+          "tools": [
+            {
+              "name": "search_jobs",
+              "args": {}
+            },
+            {
+              "name": "search_jobs",
+              "args": {}
+            }
+          ],
+          "ttft_ms": 1109.7,
+          "latency_ms": 7891.2,
+          "usage": {
+            "input_tokens": 2103,
+            "output_tokens": 900,
+            "cache_read": 1408
+          },
+          "answer_usage": {
+            "input_tokens": 1773,
+            "output_tokens": 892,
+            "cache_read": 1280
+          },
+          "classify_usage": {
+            "input_tokens": 330,
+            "output_tokens": 8,
+            "cache_read": 128
+          },
+          "error": null,
+          "user": "帮我找找自动化测试或者 DevOps 方向的实习岗位，看看对 Python 的要求高不高",
+          "expected_intent": "job_match",
+          "expected_tool": true,
+          "intent_ok": true,
+          "tool_ok": true,
+          "format_leak": false,
+          "pass": true
+        }
+      ],
+      "persist_ok": true,
+      "pass": true
+    }
+  ]
+}

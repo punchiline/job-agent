@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer 陪跑 Agent</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f4f5f7; color: #1c1e21; }
+  .app { display: flex; height: 100vh; }
+
+  aside { width: 248px; flex-shrink: 0; background: #fff; border-right: 1px solid #e3e5e9; display: flex; flex-direction: column; padding: 14px 10px; }
+  .brand { font-size: 16px; font-weight: 600; padding: 2px 8px 12px; }
+  .brand small { display: block; font-size: 11px; font-weight: 400; color: #6b7280; margin-top: 2px; }
+  #new-chat { width: 100%; padding: 8px; border: 1px solid #2563eb; border-radius: 8px; background: #2563eb; color: #fff; font-size: 13px; cursor: pointer; }
+  .list-title { font-size: 11px; color: #9ca3af; padding: 14px 8px 6px; letter-spacing: .04em; }
+  #conv-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+  .conv { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; font-size: 13px; cursor: pointer; color: #374151; }
+  .conv:hover { background: #f3f4f6; }
+  .conv.active { background: #eff6ff; color: #1d4ed8; }
+  .conv .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .conv .del { opacity: 0; border: 0; background: transparent; color: #9ca3af; cursor: pointer; font-size: 15px; padding: 0 2px; }
+  .conv:hover .del { opacity: 1; }
+  .conv .del:hover { color: #dc2626; }
+
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 18px 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #e3e5e9; }
+  #title { font-size: 15px; font-weight: 600; }
+  #status { font-size: 12px; color: #6b7280; }
+  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 0; }
+  #empty { margin: auto; text-align: center; color: #6b7280; font-size: 13px; line-height: 1.9; }
+  #empty h2 { font-size: 18px; color: #1c1e21; margin: 0 0 6px; }
+  .msg { max-width: 78%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .user { align-self: flex-end; background: #2563eb; color: #fff; }
+  .assistant { align-self: flex-start; background: #fff; border: 1px solid #e3e5e9; }
+  .trace { align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; background: #eef2ff; border: 1px solid #e0e7ff; padding: 5px 10px; border-radius: 999px; }
+  .trace::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6366f1; }
+  .error { align-self: flex-start; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 8px 12px; border-radius: 10px; font-size: 13px; }
+
+  form { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #e3e5e9; }
+  textarea { flex: 1; resize: none; height: 62px; padding: 10px 12px; font: inherit; font-size: 14px; border: 1px solid #d0d3d8; border-radius: 10px; background: #fff; }
+  textarea:focus { outline: none; border-color: #2563eb; }
+  .btn { border: 0; border-radius: 10px; font-size: 14px; cursor: pointer; padding: 0 18px; min-width: 76px; }
+  #send { background: #2563eb; color: #fff; }
+  #stop { background: #fee2e2; color: #b91c1c; display: none; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  @media (max-width: 720px) { aside { display: none; } main { padding: 12px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">Offer 陪跑 Agent<small>简历诊断 · 模拟面试 · 岗位匹配</small></div>
+    <button id="new-chat" type="button">+ 新对话</button>
+    <div class="list-title">历史会话</div>
+    <div id="conv-list"></div>
+  </aside>
+  <main>
+    <header>
+      <div id="title">新对话</div>
+      <div id="status">就绪</div>
+    </header>
+    <div id="log">
+      <div id="empty">
+        <h2>你好，我是你的求职陪跑助手</h2>
+        试试：「帮我看看简历怎么改」 / 「来一次模拟面试」 / 「匹配 LangGraph Agent 实习岗位」
+      </div>
+    </div>
+    <form id="form">
+      <textarea id="input" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+      <button id="send" class="btn" type="submit">发送</button>
+      <button id="stop" class="btn" type="button">停止</button>
+    </form>
+  </main>
+</div>
+<script>
+let conversationId = null;
+let controller = null;
+const log = document.getElementById("log");
+const empty = document.getElementById("empty");
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+const stopBtn = document.getElementById("stop");
+const statusEl = document.getElementById("status");
+const titleEl = document.getElementById("title");
+const convList = document.getElementById("conv-list");
+
+function append(cls, text) {
+  const div = document.createElement("div");
+  div.className = cls;
+  div.textContent = text;
+  log.appendChild(div);
+  empty.style.display = "none";
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+function setBusy(busy) {
+  sendBtn.disabled = busy;
+  stopBtn.style.display = busy ? "inline-block" : "none";
+  statusEl.textContent = busy ? "生成中…" : "就绪";
+}
+
+async function loadConversations() {
+  const res = await fetch("/api/conversations");
+  const items = await res.json();
+  convList.innerHTML = "";
+  for (const c of items) {
+    const row = document.createElement("div");
+    row.className = "conv" + (c.id === conversationId ? " active" : "");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = c.title;
+    const del = document.createElement("button");
+    del.className = "del";
+    del.type = "button";
+    del.textContent = "×";
+    del.title = "删除会话";
+    del.onclick = async (e) => {
+      e.stopPropagation();
+      await fetch("/api/conversations/" + c.id, { method: "DELETE" });
+      if (c.id === conversationId) startNewChat();
+      loadConversations();
+    };
+    row.onclick = () => openConversation(c.id);
+    row.append(name, del);
+    convList.appendChild(row);
+  }
+}
+
+function startNewChat() {
+  conversationId = null;
+  titleEl.textContent = "新对话";
+  log.innerHTML = "";
+  log.appendChild(empty);
+  empty.style.display = "block";
+  input.focus();
+  loadConversations();
+}
+
+async function openConversation(id) {
+  if (controller) controller.abort();
+  conversationId = id;
+  log.innerHTML = "";
+  const res = await fetch("/api/conversations/" + id + "/messages");
+  const msgs = await res.json();
+  const convs = await (await fetch("/api/conversations")).json();
+  titleEl.textContent = (convs.find(c => c.id === id) || {}).title || "对话";
+  for (const m of msgs) append("msg " + m.role, m.content);
+  if (!msgs.length) { log.appendChild(empty); empty.style.display = "block"; }
+  loadConversations();
+}
+
+document.getElementById("new-chat").onclick = startNewChat;
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("form").requestSubmit(); }
+});
+stopBtn.onclick = () => { if (controller) controller.abort(); };
+
+async function ensureConversation() {
+  if (conversationId) return conversationId;
+  const res = await fetch("/api/conversations", { method: "POST" });
+  conversationId = (await res.json()).id;
+  return conversationId;
+}
+
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text || sendBtn.disabled) return;
+  input.value = "";
+  append("msg user", text);
+  const bubble = append("msg assistant", "…");
+  setBusy(true);
+  controller = new AbortController();
+
+  try {
+    const cid = await ensureConversation();
+    const res = await fetch(`/api/conversations/${cid}/chat/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text }),
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let full = "";
+    let seenToken = false;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const blocks = buffer.split("\n\n");
+      buffer = blocks.pop() || "";
+      for (const block of blocks) {
+        let event = "message";
+        let data = "";
+        for (const line of block.split("\n")) {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (!data) continue;
+        const payload = JSON.parse(data);
+        if (event === "tool") {
+          // 工具调用作为独立执行过程提示，不拼进回答正文
+          append("trace", "调用工具 " + payload.name + " 检索岗位库…");
+        } else if (event === "token") {
+          if (!seenToken) { seenToken = true; bubble.textContent = ""; }
+          full += payload.text;
+          bubble.textContent = full;
+          log.scrollTop = log.scrollHeight;
+        } else if (event === "error") {
+          bubble.remove();
+          append("error", "出错了：" + payload.message);
+        }
+      }
+    }
+    if (!full && bubble.isConnected) bubble.textContent = "（已停止或未收到内容）";
+    await loadConversations();
+    const convs = await (await fetch("/api/conversations")).json();
+    const cur = convs.find(c => c.id === conversationId);
+    if (cur) titleEl.textContent = cur.title;
+  } catch (err) {
+    if (err.name === "AbortError") {
+      if (bubble.isConnected) bubble.textContent = full ? full + "\n（已停止）" : "（已停止）";
+    } else {
+      bubble.remove();
+      append("error", "请求失败：" + err.message);
+    }
+  } finally {
+    controller = null;
+    setBusy(false);
+    input.focus();
+  }
+};
+
+loadConversations();
+</script>
+</body>
+</html>

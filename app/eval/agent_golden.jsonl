@@ -1,0 +1,42 @@
+{"id":"chat_01","tags":["casual"],"turns":["你好，请用两句话简单介绍一下你自己"],"expect_intent":"chat"}
+{"id":"chat_02","tags":["concept"],"turns":["用一句话解释什么是大模型的幻觉，并举一个生活中的类比"],"expect_intent":"chat"}
+{"id":"chat_03","tags":["concept","boundary"],"turns":["LangChain 和 LangGraph 主要有什么区别？分别适合什么场景？"],"expect_intent":"chat"}
+{"id":"chat_04","tags":["concept","boundary"],"turns":["RAG 里的稠密向量检索和 BM25 关键词检索各自的优缺点是什么？"],"expect_intent":"chat"}
+{"id":"chat_05","tags":["concept","boundary"],"turns":["Spring 的 IOC 和 AOP 用通俗的话怎么理解？"],"expect_intent":"chat"}
+{"id":"chat_06","tags":["concept"],"turns":["Python 里 asyncio 的 gather 和 create_task 有什么区别？"],"expect_intent":"chat"}
+{"id":"chat_07","tags":["career_plan"],"turns":["2027 届软件工程学生，一般什么时候开始准备暑期实习的笔试和面试比较合适？"],"expect_intent":"chat"}
+{"id":"chat_08","tags":["concept"],"turns":["什么是 SSE？SSE 和 WebSocket 有什么区别？"],"expect_intent":"chat"}
+{"id":"chat_09","tags":["study"],"turns":["LeetCode 算法题每天刷几道比较合理？动态规划入门按什么顺序刷？"],"expect_intent":"chat"}
+{"id":"chat_10","tags":["concept","boundary"],"turns":["Docker 镜像和容器有什么区别？为什么改了代码要重新 build 镜像？"],"expect_intent":"chat"}
+{"id":"rr_01","tags":["bullet_polish"],"turns":["帮我改一下简历上这句项目经历：负责后端开发，用了 FastAPI 和数据库，做了几个接口。让它更有竞争力。"],"expect_intent":"resume_review"}
+{"id":"rr_02","tags":["bullet_polish","multi_turn"],"turns":["我的简历项目写的是「基于 LangChain 做了一个聊天机器人」，感觉太单薄了，帮我润色一下","我实际用 Milvus 做了向量检索，还加了 BM25 混合检索，帮我按这个重写一版"],"expect_intent":"resume_review"}
+{"id":"rr_03","tags":["self_intro"],"turns":["帮我写一段 100 字左右的软件工程应届生自我评价，突出学习能力和项目经验，不要空话"],"expect_intent":"resume_review"}
+{"id":"rr_04","tags":["boundary","skills_section"],"turns":["简历里写「精通 Python、熟悉 Java、了解 C++」会不会显得不专业？技能清单部分应该怎么措辞？"],"expect_intent":"resume_review"}
+{"id":"rr_05","tags":["star"],"turns":["帮我把这段校园经历用 STAR 法则改写一下：我在学校社团负责组织讲座，协调了场地和嘉宾，最后来了 200 多人"],"expect_intent":"resume_review"}
+{"id":"rr_06","tags":["review"],"turns":["帮我诊断一下简历项目部分：投后端实习，现在放了课设图书管理系统和一个跟教程做的商城，该怎么取舍和修改？"],"expect_intent":"resume_review"}
+{"id":"rr_07","tags":["quantify"],"turns":["这段描述怎么改得更量化？「参与公司小程序前端开发，优化了页面加载速度，修复了一些 bug」"],"expect_intent":"resume_review"}
+{"id":"rr_08","tags":["multi_turn","shorten"],"turns":["帮我润色简历：熟悉 MySQL 索引和事务，做过慢查询优化","能不能把刚才那条压缩到 30 个字以内，放在一页简历里"],"expect_intent":"resume_review"}
+{"id":"rr_09","tags":["honesty"],"turns":["简历里写「独立负责」但其实是跟同学一起做的课设，这样写合适吗？怎么如实又有竞争力地表达分工？"],"expect_intent":"resume_review"}
+{"id":"rr_10","tags":["cliche"],"turns":["帮我把自我评价里「吃苦耐劳、性格开朗、热爱编程」这种套话改成有具体事实支撑的描述，可以举个例子"],"expect_intent":"resume_review"}
+{"id":"mi_01","tags":["start","python"],"turns":["我们来一场 Python 后端实习的模拟面试，你是面试官，现在请出第一道题"],"expect_intent":"mock_interview"}
+{"id":"mi_02","tags":["java","multi_turn"],"turns":["模拟一下 Java 后端一面，先从 MySQL 索引问起","B+ 树层高比较低，非叶子节点存索引键和指针，叶子节点存数据，范围查询顺着叶子链表找"],"expect_intent":"mock_interview"}
+{"id":"mi_03","tags":["rag","multi_turn"],"turns":["我要面 AI 应用开发实习，帮我模拟面试官提问 RAG 相关的问题","如果面试官接着问：召回的效果不好怎么调优，我该怎么答？请点评并追问"],"expect_intent":"mock_interview"}
+{"id":"mi_04","tags":["question"],"turns":["面试官刚才问我：Redis 缓存穿透和缓存雪崩有什么区别？请给出标准回答思路和面试话术"],"expect_intent":"mock_interview"}
+{"id":"mi_05","tags":["network"],"turns":["出几道后端实习面试常考的计算机网络八股题，先出一道，等我答完再出下一道"],"expect_intent":"mock_interview"}
+{"id":"mi_06","tags":["behavioral","multi_turn"],"turns":["帮我做一轮模拟面试的行为面，岗位是软件开发实习","我最挫败的一次经历是大作业组队队友不干活，最后我熬了两个通宵把代码写完"],"expect_intent":"mock_interview"}
+{"id":"mi_07","tags":["coding"],"turns":["来一道算法面试模拟题，不要直接给答案，先等我写思路"],"expect_intent":"mock_interview"}
+{"id":"mi_08","tags":["deep_dive"],"turns":["刚才模拟面试被问住了：你项目的 QPS 是多少、怎么压测出来的？请模拟面试官继续深挖并告诉我回答要点"],"expect_intent":"mock_interview"}
+{"id":"mi_09","tags":["frontend","multi_turn"],"turns":["模拟前端实习面试，问我 React 相关的问题，一次一个","useEffect 依赖数组漏写 state 会导致闭包拿到旧值，可以用函数式更新解决"],"expect_intent":"mock_interview"}
+{"id":"mi_10","tags":["hr"],"turns":["请模拟 HR 问我「你最大的缺点是什么」这个面试问题，并示范一个合格回答"],"expect_intent":"mock_interview"}
+{"id":"jm_01","tags":["python","retrieval"],"turns":["我学过 Python、FastAPI 和 PostgreSQL，想找后端开发实习，岗位库里有哪些适合我的岗位？"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_02","tags":["agent","retrieval"],"turns":["岗位库里有没有做 AI Agent 或者 RAG 方向的实习岗位？要求会 LangGraph 的那种"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_03","tags":["compare","retrieval"],"turns":["帮我对比一下岗位库里 Python 后端和 Java 后端实习岗位的技术栈要求和薪资差异"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_04","tags":["react","retrieval"],"turns":["我想投前端实习，会 React 和 TypeScript，帮我看看深圳有没有匹配的岗位，要求是什么"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_05","tags":["rank","retrieval"],"turns":["我有 FastAPI、Docker 经验，也懂一点 LLM 应用开发，帮我匹配一下现在库里的岗位，按匹配度从高到低排序"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_06","tags":["gap","retrieval"],"turns":["岗位库里大模型算法岗的实习要求是什么？以我只会调 API 和写 Prompt 的水平，差距在哪里？"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_07","tags":["vue","location","retrieval"],"turns":["杭州有哪些前端 Vue 方向的实习岗位？日薪大概多少？"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_08","tags":["multi_turn","followup"],"turns":["我想找 Python 后端实习，帮我检索一下库里匹配的岗位","刚才结果里北京的岗位具体有哪些任职要求？我还差什么？"],"expect_intent":"job_match","expect_tool":[true,null]}
+{"id":"jm_09","tags":["multi_turn","refine"],"turns":["帮我看看 AI 全栈或者 Agent 应用方向的实习岗位","我补充一下：我还会 React 基础，想找偏全栈的岗位，重新帮我筛一下"],"expect_intent":"job_match","expect_tool":[true,true]}
+{"id":"jm_10","tags":["self_jd","boundary"],"turns":["帮我分析这段 JD 的匹配度：招聘数据分析师实习生，要求熟练使用 SQL、Python pandas，有 A/B 测试经验优先。我 SQL 熟练但没做过 A/B 测试"],"expect_intent":"job_match","expect_tool":null}
+{"id":"jm_11","tags":["junior","gap"],"turns":["我只会 HTML、CSS 和一点 JavaScript，没用过 React 也没用过 Vue，帮我查一下库里前端实习的要求，看我差距大吗"],"expect_intent":"job_match","expect_tool":true}
+{"id":"jm_12","tags":["devops","qa"],"turns":["帮我找找自动化测试或者 DevOps 方向的实习岗位，看看对 Python 的要求高不高"],"expect_intent":"job_match","expect_tool":true}

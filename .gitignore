@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# 运行时产物：索引和本地向量库都不进 git
+data/milvus.db/
+data/index/
+data/pgdata/
+data/*.db
+pgdata/
+
+# IDE 与本地调试产物
+.idea/
+uvicorn_probe.log

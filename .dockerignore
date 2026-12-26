@@ -1,0 +1,14 @@
+.venv
+.env
+.idea
+__pycache__
+*.pyc
+.pytest_cache
+.git
+data/milvus.db
+data/index
+data/pgdata
+pgdata
+app/eval/reports
+uvicorn_probe.log
+README.md
