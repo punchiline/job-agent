@@ -78,8 +78,12 @@ class HybridRetriever:
         return [self.chunks[i]["id"] for i in ranked if scores[i] > 0]
 
     def search(self, query: str, top_k: int = 5, use_rerank: bool | None = None) -> list[dict]:
-        """混合检索 → RRF 融合 →（可选）Cross-encoder 重排。"""
-        dense_ids = self.dense(query, 10)
+        """混合检索 → RRF 融合 →（可选）Cross-encoder 重排。向量接口异常时降级 BM25。"""
+        try:
+            dense_ids = self.dense(query, 10)
+        except Exception as exc:  # noqa: BLE001  # 外部 embedding 超时/故障不应拖垮整个工具
+            logger.warning("dense retrieval failed, fallback to BM25 only: %s", exc)
+            dense_ids = []
         sparse_ids = self.sparse(query, 10)
         fused = _rrf([dense_ids, sparse_ids])
         ranked = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[: max(top_k * 3, 10)]
@@ -112,7 +116,7 @@ class HybridRetriever:
                 "score": sc,
                 "text": self.by_id[i]["text"],
                 "source": self.by_id[i]["source"],
-                "stage": "rrf",
+                "stage": "rrf" if dense_ids else "bm25_fallback",
             }
             for i, sc in ranked[:top_k]
             if i in self.by_id

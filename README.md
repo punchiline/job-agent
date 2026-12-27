@@ -3,7 +3,7 @@
 面向软件工程学生找实习场景的求职陪跑 Agent，支持**日常问答、简历诊断、模拟面试、岗位匹配**四类意图，一个仓库同时包含后端、原生单页前端、RAG 检索层与评测脚本。
 
 - **多意图路由与工具自主调用**：LangGraph `classify` 结合最近对话上下文做结构化输出路由（LLM 失败降级关键词）；岗位匹配节点通过 `bind_tools` 自主决定是否调用 `search_jobs`、查几次（上限 3 轮，支持并行工具调用）。
-- **混合检索 RAG**：Markdown 结构切块 + bge-m3 稠密向量（Milvus Lite）+ BM25 稀疏检索 → RRF 融合 → Cross-encoder 重排（失败自动降级 RRF）。
+- **混合检索 RAG**：Markdown 结构切块 + bge-m3 稠密向量（Milvus Lite）+ BM25 稀疏检索 → RRF 融合 → Cross-encoder 重排（向量接口超时/异常自动降级 BM25 关键词检索，重排异常自动降级 RRF）。
 - **全链路持久化与流式体验**：PostgreSQL 同时存业务表（`conversations` / `messages`）和 LangGraph checkpointer 状态；SSE 推送意图、工具调用、正文 token、用量统计，支持停止生成、会话增删改查。
 - **可量化评测闭环**：20 题检索消融评测 + 42 会话 / 50 轮端到端评测（路由准确率、工具触发/成功率、TTFT/P50/P95 时延、token 成本、落库一致性、内部标记泄漏率）。
 
